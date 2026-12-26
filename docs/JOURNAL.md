@@ -1,0 +1,107 @@
+# Journal
+
+A record of what we discussed and decided, newest entry first.
+
+## 2026-12-26: Last decisions before building
+
+**Decided**
+
+- No-Limit Texas Hold'em.
+- A deck and dealer button first. A drawn dealer is a later improvement.
+- Use Node 24 for this project.
+- Commit after each approved step.
+- Each step ends with questions that shape the next one.
+- The 52 cards are drawn in code. The backs follow the red and cream pattern in [card-back-reference.png](images/card-back-reference.png).
+- No machine learning model.
+
+**Cleared up**
+
+- A bot is a function that runs only on its turn, in one shared background worker.
+- You choose the level for the table. Each bot character has its own fixed style.
+- The install needs about 275 MB. The laptop has 71 GB free.
+
+**Next**
+
+- Step 1 of [BUILD_PLAN.md](BUILD_PLAN.md): setup.
+
+## 2026-12-26: Plan agreed, build process proposed
+
+**Decided**
+
+- The four bot levels and the overall design are agreed, and we will try @pokertools/engine.
+- One difficulty setting for the whole table.
+- The buy-in is always $1,000, and bots buy in again when they run out.
+- No turn timer. After folding, watch the hand or skip it.
+- Learning mode lets you try first, then check. Later you guess your chance of winning before seeing it.
+- Simple avatars. Show money won or lost and hands played.
+- Saving the game moves to version 1.1.
+- We now say "versions" instead of "stages".
+- Claude asks before installing or running anything.
+
+**Cleared up**
+
+- The bots need no training and no AI model, so a powerful computer is not needed.
+
+**Found**
+
+- The poker library asks for Node 24.15 or newer, and this laptop has 22.17.1.
+
+**Next**
+
+- Answer the last four questions (done, see the entry above).
+
+## 2026-12-26: First answers, and how the bots will work
+
+**Decided**
+
+- Cash game with fixed blinds. Tournaments are a later improvement.
+- Build something that works first, then learning mode. Learning mode starts with the list of hands; chance of winning and recommendations come later.
+- Learning mode can be switched off at any time.
+- Bots have different styles, and the player chooses 3 or 4 of them.
+- $1,000 is the standard buy-in. Buying in again is a choice, not automatic.
+- Green table with a brown border, card slots, a dealer in the middle and players around it. You see only your own cards.
+- Bets are made by clicking coloured chips, with plus and minus to adjust.
+- Laptop only, running locally, with no accounts.
+- No code yet.
+
+**Chosen because the values did not matter**
+
+- $5/$10 blinds, with a 5 chip added.
+
+**Researched**
+
+- No ready-made bot fits, but the methods are well documented and maintained libraries exist for hand ranking and rules.
+- The earlier bot idea had a gap: it assumed opponents hold random cards. Better bots work out what opponents are likely to hold from their betting.
+
+**Proposed, not yet agreed**
+
+- Four difficulty levels, kept separate from style, each tested against the one below. See [ARCHITECTURE.md](ARCHITECTURE.md).
+- TypeScript, React and Vite, with the @pokertools libraries.
+
+**Next**
+
+- Agree the bot plan and answer the 15 new questions in [PRD.md](PRD.md).
+
+## 2026-12-26: The first idea
+
+**Discussed**
+
+- The goal is to practise poker skills, specifically Texas Hold'em.
+- Start with offline play against 3 or 4 bots, on a website, because that is the easiest to build. "App" means the website for now.
+- Players start with $1,000 in play money, with small and big blinds.
+- Learning mode lists the poker hands at the side, so the player can work out what their cards could make.
+- Chips are part of the interface: 10, 20, 50, 100 and 500.
+- How the bots choose their moves came up as an open question, to be handled after the basics.
+
+**Decided**
+
+- Build in stages, starting with offline play against bots.
+- Keep a README, a requirements document and this journal.
+
+**Proposed, not yet agreed**
+
+- A method for bot decisions, a four-stage plan and a choice of technology, all in [PRD.md](PRD.md).
+
+**Next**
+
+- Answer the first 12 open questions (done, see the entry above).

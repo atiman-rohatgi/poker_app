@@ -1,0 +1,89 @@
+# Project requirements
+
+Last updated: 2026-12-26
+
+Items under "Requirements" are agreed. Items marked *proposed* are not agreed yet.
+
+## Objective
+
+Build a website where one person can practise Texas Hold'em against bots and get better at it. Over time, the player should learn to judge their own chance of winning without help.
+
+## Who it is for
+
+Someone who has played before and half remembers the rules, but has forgotten which hands beat which.
+
+## Requirements
+
+### Game
+
+- No-Limit Texas Hold'em cash game with fixed blinds; you can bet all your chips at any time
+- One human player against bots; the player chooses 3 or 4
+- Works offline, with no other human players
+- The deck is shuffled randomly for every hand
+- The buy-in is always $1,000 in play money
+- A player who runs out can choose to buy in again; it is not automatic
+- After folding, the player can watch the hand finish or skip it
+- No time limit on a turn
+- Shows money won or lost and hands played
+
+### Bots
+
+- Different bots have different playing styles
+- They should not seem dumb
+- Four difficulty levels: Beginner, Regular, Strong, Expert
+- One difficulty setting for the whole table; the player changes it, and the app suggests when
+- Styles are shown only in learning mode
+- They take 1 to 2 seconds to act, with a faster setting
+- They buy in again when they run out, so the table stays full
+- They can explain their moves after a hand (version 3.0)
+
+### Learning mode
+
+- A panel at the side of the table that can be switched on and off, including during a hand
+- First version: lists the poker hands, from high card to royal flush
+- The player works out their hand first, then clicks to check
+- Later: chance of winning and recommendations, with the player guessing their chance before seeing it
+- An option to reveal the bots' cards after a hand; otherwise normal showdown rules apply
+
+### Table
+
+- Green table with a brown border, like a standard poker table
+- Marked slots for the shared cards
+- A deck and dealer button in version 1.0; a drawn dealer comes later
+- Players seated around the table, shown as simple avatars with names and chip counts
+- You see only your own cards
+- Check, call, raise and fold, shown when each is allowed
+- A standard 52-card deck, drawn in code
+- Card backs based on the owner's picture: deep red with a cream, repeating floral lattice
+
+  ![Card back reference](images/card-back-reference.png)
+- Chips in a different colour for each value
+- Click chips to build a bet, with plus and minus to adjust it
+
+### Platform
+
+- Website only, designed for a laptop
+- Runs locally, with no accounts or login
+
+## Chosen for you, easy to change
+
+- **Blinds:** $5/$10. You said the values don't matter. This makes $1,000 worth 100 big blinds, which is what most beginner strategy advice assumes.
+- **Chips:** 5, 10, 20, 50, 100 and 500. The 5 is added for the small blind.
+
+## Not in scope for now
+
+- Tournaments (a later improvement)
+- Real money
+- Playing against other people
+- A phone or desktop app
+- Other kinds of poker
+
+## Versions
+
+The version table is in the [README](../README.md#versions), so there is one copy to keep up to date.
+
+The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md). The steps for version 1.0 are in [BUILD_PLAN.md](BUILD_PLAN.md).
+
+## Open questions
+
+None are blocking version 1.0. New ones are asked at the end of each build step.
