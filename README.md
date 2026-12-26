@@ -2,7 +2,7 @@
 
 A website for practising Texas Hold'em against bots, with an optional learning mode that helps you read your hand as you play.
 
-**Status:** planning. There is no code yet.
+**Status:** building version 1.0. Step 1 (setup) is done.
 
 ## The idea
 
@@ -31,4 +31,25 @@ A website for practising Texas Hold'em against bots, with an optional learning m
 
 ## Running it
 
-Setup instructions will go here once version 1.0 has code.
+You need [fnm](https://github.com/Schniz/fnm), which runs the right version of Node for this project.
+
+First time only:
+
+```bash
+fnm install 24
+fnm exec --using=24 npm install
+```
+
+Start the site, then open http://localhost:5173:
+
+```bash
+fnm exec --using=24 npm run dev
+```
+
+Run the tests:
+
+```bash
+fnm exec --using=24 npm test
+```
+
+`npm install` warns that the poker library wants npm 12.2 or newer. The warning can be ignored; the library is tested here with npm 11.

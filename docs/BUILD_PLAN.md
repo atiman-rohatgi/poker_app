@@ -1,12 +1,12 @@
 # Build plan for version 1.0
 
-Last updated: 2026-12-26. Nothing here has been started.
+Last updated: 2026-12-26. Step 1 is done. Step 2 is next.
 
 ## How we work
 
 - Before each step, Claude lists what it will install and run, and waits for a yes.
 - Each step ends with something to look at or try, and questions that shape the next step.
-- Once a step is approved it is committed. It is pushed to GitHub only when asked.
+- Once a step is approved it is committed to `main`. It is pushed to GitHub only when asked.
 - Decisions go in the journal.
 
 ## Steps
@@ -18,7 +18,7 @@ Last updated: 2026-12-26. Nothing here has been started.
 | 3. Table | Draw the table, seats, card slots, chips and buttons with made-up cards | Say what you want changed about the look |
 | 4. Play | Connect the table to the rules, with placeholder bots that only check or call | Play a full hand |
 | 5. Bots | Add Beginner and Regular bots with styles, and play them against each other | See that Regular beats Beginner, then play them |
-| 6. Finish | Buying in again, skipping after a fold, money won or lost, hands played | Play a proper session |
+| 6. Finish | Buying in again, the "show hands" button, skipping after a fold, money won or lost, hands played | Play a proper session |
 
 ## What would be installed
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-The bot levels, the parts below and trying @pokertools/engine are agreed. No code has been written.
+The bot levels, the parts below and trying @pokertools/engine are agreed. So far only a starter page exists.
 
 ## Poker words used here
 

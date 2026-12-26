@@ -22,6 +22,10 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - The deck is shuffled randomly for every hand
 - The buy-in is always $1,000 in play money
 - A player who runs out can choose to buy in again; it is not automatic
+- Buying in happens only between hands, and only after running out; no topping up
+- Bets go up in steps of $5, the smallest chip
+- If a split pot does not divide evenly, the extra $5 chip goes to the first winner to the left of the dealer button
+- A "show hands" button reveals everyone's cards once a hand is over, including players who folded. It is on by default and separate from learning mode
 - After folding, the player can watch the hand finish or skip it
 - No time limit on a turn
 - Shows money won or lost and hands played
@@ -43,7 +47,6 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - First version: lists the poker hands, from high card to royal flush
 - The player works out their hand first, then clicks to check
 - Later: chance of winning and recommendations, with the player guessing their chance before seeing it
-- An option to reveal the bots' cards after a hand; otherwise normal showdown rules apply
 
 ### Table
 
@@ -51,7 +54,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - Marked slots for the shared cards
 - A deck and dealer button in version 1.0; a drawn dealer comes later
 - Players seated around the table, shown as simple avatars with names and chip counts
-- You see only your own cards
+- You see only your own cards while a hand is being played
 - Check, call, raise and fold, shown when each is allowed
 - A standard 52-card deck, drawn in code
 - Card backs based on the owner's picture: deep red with a cream, repeating floral lattice

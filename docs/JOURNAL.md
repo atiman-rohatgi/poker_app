@@ -2,6 +2,33 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 1, setup
+
+**Done**
+
+- Installed Node 24.24.0 next to Node 22, which is still the default for other projects.
+- Installed the poker library, React, Vite, TypeScript and Vitest.
+- Made a starter page that deals a test hand in the browser to show the library works.
+
+**Decided**
+
+- All work stays on the `main` branch.
+
+**Found**
+
+- npm first chose version 1.0.20 of the poker library, because 2.1.2 asks for npm 12.2 and this laptop has npm 11. We fixed the version at 2.1.2, the one reviewed, and it passes our checks.
+
+**Next**
+
+- Step 2: the rules.
+
+**Rules agreed for step 2**
+
+- Bets go up in steps of $5.
+- An uneven split pot gives the extra chip to the first winner left of the dealer button.
+- Buying in again happens only between hands, and only after running out.
+- A "show hands" button reveals everyone's cards after a hand. It is separate from learning mode, and on by default.
+
 ## 2026-12-26: Last decisions before building
 
 **Decided**
