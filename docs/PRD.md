@@ -55,7 +55,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - A deck and dealer button in version 1.0; a drawn dealer comes later
 - Players seated around the table, shown as simple avatars with names and chip counts
 - You see only your own cards while a hand is being played
-- Check, call, raise and fold, shown when each is allowed
+- Check, call, raise and fold buttons are always visible; any that are not allowed are greyed out and cannot be pressed
 - A standard 52-card deck, drawn in code
 - Card backs based on the owner's picture: deep red with a cream, repeating floral lattice
 
@@ -89,4 +89,13 @@ The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Open questions
 
-None are blocking version 1.0. New ones are asked at the end of each build step.
+These need answers before step 3, the table.
+
+| # | Question | Suggested default | Decision |
+| --- | --- | --- | --- |
+| 1 | Where do you sit? | Bottom centre, with the bots around the top and sides | |
+| 2 | What are the bots called? | Maya, Leo, Rosa and Sam | |
+| 3 | What colours are the chips? | $5 red, $10 blue, $20 yellow, $50 orange, $100 black, $500 purple | |
+| 4 | How should the cards look? | Large, simple numbers and suits, with the red and cream pattern on the back | |
+| 5 | Two suit colours or four? | Traditional red and black; four colours could be an option later | |
+| 6 | What goes behind the table? | A dark, plain background | |

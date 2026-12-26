@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-The bot levels, the parts below and trying @pokertools/engine are agreed. So far only a starter page exists.
+The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine part is built; the rest is not.
 
 ## Poker words used here
 
@@ -55,6 +55,20 @@ Three rules follow from this:
 1. **Bots cannot cheat.** The engine gives each bot only its own cards, the shared cards and the betting.
 2. **The game can run without a screen.** That lets us play thousands of bot hands quickly to test the rules and the bots.
 3. **Bots think in the background**, so the screen does not freeze.
+
+## Where the code is
+
+| Folder | What is in it |
+| --- | --- |
+| `src/game/pokerGame.ts` | The game engine: our rules on top of the poker library |
+| `src/game/types.ts` | What a move, a player's view and a finished hand look like |
+| `testing/` | The referee, rigged decks, test players and hand simulator |
+| `scripts/simulate.ts` | The command that plays thousands of hands |
+
+- **$5 chips:** the library counts in $5 chips, not dollars. This keeps every bet a multiple of $5 and makes the odd chip in a split pot worth $5.
+- **What bots see:** a bot is given a `PlayerView` and nothing else. It is built field by field, so new hidden information cannot slip in.
+- **The referee:** it works out each payout separately, without the library, and compares the two.
+- **Memory:** the library keeps old game states for an undo feature. We clear them before each hand.
 
 ## How the bots work
 

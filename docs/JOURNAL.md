@@ -2,6 +2,28 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 2, the rules
+
+**Done**
+
+- Wrote the game engine on top of the poker library.
+- Tested illegal moves, side pots, all-ins, split pots, buying in and hidden cards.
+- Wrote a script that plays thousands of hands and checks each one with an independent referee.
+- Played 60,000 hands with test players that make odd moves on purpose. No problems were found.
+
+**Chosen along the way**
+
+- Folding is only offered when there is a bet to call, because checking is free otherwise.
+- Raising is not offered when everyone else is all-in, because nobody could respond.
+
+**Decided**
+
+- The buttons always stay visible. Moves that are not allowed are greyed out instead of hidden.
+
+**Next**
+
+- Answer the six questions about the table in [PRD.md](PRD.md#open-questions), then start step 3.
+
 ## 2026-12-26: Step 1, setup
 
 **Done**

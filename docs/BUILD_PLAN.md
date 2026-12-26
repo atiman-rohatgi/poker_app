@@ -1,6 +1,6 @@
 # Build plan for version 1.0
 
-Last updated: 2026-12-26. Step 1 is done. Step 2 is next.
+Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is on hold until the questions in [PRD.md](PRD.md#open-questions) are answered.
 
 ## How we work
 
@@ -20,7 +20,12 @@ Last updated: 2026-12-26. Step 1 is done. Step 2 is next.
 | 5. Bots | Add Beginner and Regular bots with styles, and play them against each other | See that Regular beats Beginner, then play them |
 | 6. Finish | Buying in again, the "show hands" button, skipping after a fold, money won or lost, hands played | Play a proper session |
 
-## What would be installed
+## Notes for later steps
+
+- **Step 5:** when comparing bots, reset everyone to $1,000 each hand. Otherwise one player builds a huge stack and the money results mostly show luck.
+- **Step 5:** real bots plug into the same script, because it accepts anything that picks a move from a player's view.
+
+## What was installed
 
 All of it is free and goes in this project's folder, apart from Node itself.
 
