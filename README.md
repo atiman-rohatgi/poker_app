@@ -2,7 +2,7 @@
 
 A website for practising Texas Hold'em against bots, with an optional learning mode that helps you read your hand as you play.
 
-**Status:** all six steps of version 1.0 are done. It is being tried out, and any feedback is handled before version 1.1. You can play full hands against Beginner and Regular bots.
+**Status:** version 1.0 is finished. Version 1.1 (saving) is next. You can play full hands against Beginner and Regular bots.
 
 ## The idea
 
@@ -15,8 +15,8 @@ A website for practising Texas Hold'em against bots, with an optional learning m
 
 | Version | What you can do at the end of it | Status |
 | --- | --- | --- |
-| 1.0 Playable game | Play full hands against Beginner and Regular bots, with chips, blinds and side pots | Built, being tried out |
-| 1.1 Saving | Close the tab and carry on later, with a history of your results | Planned |
+| 1.0 Playable game | Play full hands against Beginner and Regular bots, with chips, blinds and side pots | Done |
+| 1.1 Saving | Close the tab and carry on later, with a history of your results | Next |
 | 2.0 Learning mode | See which hands your own cards can still make, and switch it on or off | Planned |
 | 3.0 Smarter bots and coaching | Play Strong and Expert bots, see your chance of winning, get recommendations, and have bots explain their moves | Planned |
 | 4.0 Review and polish | Look back at past hands, add sound and animation | Planned |

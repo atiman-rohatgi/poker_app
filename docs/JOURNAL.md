@@ -2,6 +2,15 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Version 1.0 accepted
+
+- The owner played it and it works as expected.
+- Checked that the dealing is fair, using the game's real shuffle. Over 60,000 hands every seat got an even mix of cards, and over 1 million deals pairs and suited cards came up as often as they should.
+
+**Next**
+
+- Agree how saving should work, then start version 1.1.
+
 ## 2026-12-26: Step 6, finishing version 1.0
 
 **Done**
