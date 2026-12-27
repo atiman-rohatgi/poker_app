@@ -1,5 +1,5 @@
 import { evaluate, getCardCode, HandRank, rank } from "@pokertools/evaluator";
-import { startingHandRank } from "../bots/handStrength.ts";
+import { startingHandRank, winChance } from "../bots/handStrength.ts";
 import type { CallPrice } from "../game/callPrice.ts";
 import type { Card } from "../game/types.ts";
 import { HAND_RANKINGS } from "../table/handRankings.ts";
@@ -77,6 +77,20 @@ export function rateStartingHand(myCards: Card[]): string {
   const share = startingHandRank(myCards);
   const [side, amount] = share <= 0.5 ? ["Top", share] : ["Bottom", 1 - share];
   return `${side} ${Math.max(1, Math.round(amount * 100))}% of starting hands`;
+}
+
+let lastChance = { key: "", chance: 0 };
+
+/**
+ * The bots' estimate of the chance of winning, with more deals so it is within about a point.
+ * It remembers the last answer, so the number does not wobble while the cards stay the same.
+ */
+export function steadyWinChance(myCards: Card[], board: Card[], opponents: number): number {
+  const key = [...myCards, ...board, opponents].join();
+  if (key !== lastChance.key) {
+    lastChance = { key, chance: winChance(myCards, board, opponents, Math.random, 20_000) };
+  }
+  return lastChance.chance;
 }
 
 export type CallVerdict = "Worth it" | "Close" | "Not worth it";

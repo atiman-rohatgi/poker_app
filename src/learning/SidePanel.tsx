@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 import type { PlayerView } from "../game/types.ts";
 import { HandRankings } from "../table/HandRankings.tsx";
+import { LearningMode } from "./LearningMode.tsx";
 import { MyHands } from "./MyHands.tsx";
 import "./SidePanel.css";
 
@@ -53,9 +54,7 @@ export function SidePanel({ view, tab, onTab, onClose }: SidePanelProps) {
         <div role="tabpanel" id="panel-body" aria-labelledby={`tab-${tab}`}>
           {tab === "rankings" && <HandRankings />}
           {tab === "mine" && <MyHands view={view} />}
-          {tab === "learning" && (
-            <p>Your chance of winning, and whether a call is worth it. Coming in step 3.</p>
-          )}
+          {tab === "learning" && <LearningMode view={view} />}
         </div>
       </div>
     </aside>

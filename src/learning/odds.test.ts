@@ -5,7 +5,7 @@ import { callPrice } from "../game/callPrice.ts";
 import { PokerGame } from "../game/pokerGame.ts";
 import type { Card } from "../game/types.ts";
 import { HAND_RANKINGS } from "../table/handRankings.ts";
-import { handChances, judgeCall, percent, rateStartingHand } from "./odds.ts";
+import { handChances, judgeCall, percent, rateStartingHand, steadyWinChance } from "./odds.ts";
 
 const DECK = [..."23456789TJQKA"].flatMap((rank) => [..."shdc"].map((suit) => rank + suit));
 const chances = (cards: string, board: string) => {
@@ -67,6 +67,16 @@ describe("the chance of each hand", () => {
 
 test("never rounds a small chance to nothing, or a big one to certain", () => {
   expect([0, 0.0009, 0.348, 0.996, 1].map(percent)).toEqual(["0%", "Under 1%", "35%", "Over 99%", "100%"]);
+});
+
+test("the chance of winning is steady, and follows the cards and the opponents", () => {
+  const cards = ["7h", "7c"];
+  const flop = ["Qs", "Td", "4s"];
+  const againstOne = steadyWinChance(cards, flop, 1);
+  expect(steadyWinChance(cards, flop, 1)).toBe(againstOne);
+  // Worked out separately with 300,000 deals: 58.1% against one and 35.4% against two.
+  expect(Math.abs(againstOne - 0.581)).toBeLessThan(0.02);
+  expect(Math.abs(steadyWinChance(cards, flop, 2) - 0.354)).toBeLessThan(0.02);
 });
 
 test("rates starting hands from the top or the bottom", () => {

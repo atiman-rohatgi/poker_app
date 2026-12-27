@@ -1,0 +1,91 @@
+.learning h3 {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.learning h3:first-child {
+  margin-top: 12px;
+}
+
+.panel .learning p,
+.panel .learning-idle {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.panel .learning-idle {
+  margin-top: 14px;
+}
+
+.panel .learning .learning-number {
+  margin: 0;
+  color: #ffd166;
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.learning-bar {
+  position: relative;
+  height: 12px;
+  margin: 4px 0 10px;
+  border-radius: 6px;
+  background: #2b2f36;
+}
+
+.learning-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: #ffd166;
+}
+
+/* The chance a call needs. The dark edge keeps it visible on top of the yellow bar. */
+.learning-bar i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #1a1d21;
+}
+
+.panel .learning .verdict {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panel .learning .verdict-good {
+  color: #6fd59b;
+}
+
+.panel .learning .verdict-close {
+  color: #ffd166;
+}
+
+.panel .learning .verdict-bad {
+  color: #ff8d85;
+}
+
+.learning dl {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.learning dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid #2b2f36;
+}
+
+.learning dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
