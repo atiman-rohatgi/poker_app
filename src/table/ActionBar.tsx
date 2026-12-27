@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { potBet } from "../game/potBet.ts";
 import type { Move, PlayerView } from "../game/types.ts";
 import { Chip, CHIPS } from "./Chips.tsx";
 import { money } from "./Table.tsx";
@@ -59,6 +60,12 @@ export function ActionBar({ view, onMove }: ActionBarProps) {
           </button>
         </div>
         <div className="bet-shortcuts">
+          <button type="button" disabled={!range} onClick={() => choose(potBet(view, 0.5) ?? 0)}>
+            Half pot
+          </button>
+          <button type="button" disabled={!range} onClick={() => choose(potBet(view, 1) ?? 0)}>
+            Pot
+          </button>
           <button type="button" disabled={chosen === 0} onClick={() => choose(0)}>
             Clear
           </button>

@@ -1,6 +1,6 @@
 # Build plan for version 1.0
 
-Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is next.
+Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is done. Step 5 is next. Version 1.0 is finished when step 6 is done.
 
 ## How we work
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4
 | 3. Table | Draw the table, seats, card slots, chips and buttons with made-up cards | Say what you want changed about the look |
 | 4. Play | Connect the table to the rules, with placeholder bots that only check or call | Play a full hand |
 | 5. Bots | Add Beginner and Regular bots with styles, and play them against each other | See that Regular beats Beginner, then play them |
-| 6. Finish | Buying in again, the "show hands" button, skipping after a fold, money won or lost, hands played | Play a proper session |
+| 6. Finish | A button that opens the list of hands, a faster bot setting, skipping after a fold, money won or lost, hands played | Play a proper session |
 
 ## Notes for later steps
 

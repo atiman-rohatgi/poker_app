@@ -93,11 +93,13 @@
 
 .bet-shortcuts {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 5px;
 }
 
 .bet-shortcuts button {
-  padding: 4px 12px;
+  padding: 4px 10px;
+  white-space: nowrap;
   font-size: 13px;
 }
 

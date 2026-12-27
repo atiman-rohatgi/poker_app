@@ -2,6 +2,31 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 4, playing
+
+**Done**
+
+- Added a start screen for choosing 3 or 4 bots, and connected the table to the real rules.
+- Stand-in bots check or call, after a pause of 1 to 2 seconds.
+- When everyone is all-in, the last cards appear one at a time before the winner is shown.
+- Added "Next hand", "Half pot" and "Pot" buttons, and removed the preview menu.
+- Moved buying in again from step 6 to here, because the game would otherwise stop when you lost everything.
+
+**Discussed**
+
+- A side window showing which hands your cards can make is learning mode, planned for version 2.0. A plain list of the hands could come sooner.
+- Version 1.0 is finished when step 6 is done.
+
+**Next**
+
+- Step 5: the Beginner and Regular bots.
+
+**Agreed for steps 5 and 6**
+
+- Maya is cautious, Leo aggressive, Rosa solid and Sam loose.
+- The level is chosen on the start screen, starting on Beginner.
+- Step 6 adds a plain list of the hands in order, with examples. It does not look at your own cards.
+
 ## 2026-12-26: Step 3, the table
 
 **Done**

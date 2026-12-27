@@ -34,9 +34,11 @@ interface TableProps {
   view: PlayerView;
   /** The finished hand, when everyone's cards should be shown. */
   revealed: HandResult | null;
+  /** Shown in the space below the shared cards. */
+  children?: ReactNode;
 }
 
-export function Table({ view, revealed }: TableProps) {
+export function Table({ view, revealed, children }: TableProps) {
   const mySeat = view.players.findIndex(({ id }) => id === view.playerId);
   const spots = SPOTS[view.players.length]!;
   const spotFor = (seat: number) => spots[(seat - mySeat + spots.length) % spots.length]!;
@@ -72,6 +74,10 @@ export function Table({ view, revealed }: TableProps) {
               </div>
             );
           })}
+        </At>
+
+        <At point={[50, 33.2]} className="table-action">
+          {children}
         </At>
 
         <At point={[71.5, 24.5]} className="deck">
@@ -173,15 +179,16 @@ function seatNote(player: PlayerAtTable, view: PlayerView): string {
   if (player.status === "all-in") return "All-in";
   if (view.turn === player.id) return player.id === view.playerId ? "Your turn" : "Thinking…";
 
+  // Notes stay up after a round ends, until someone acts in the next one.
   const last = view.history.findLast(({ playerId }) => playerId === player.id);
-  if (last?.street === view.street) {
+  if (last && last.street === view.history.at(-1)?.street) {
     if (last.type === "check") return "Checked";
     if (last.type === "call") return "Called";
     if (last.type === "bet") return `Bet ${money(last.amount)}`;
     if (last.type === "raise") return `Raised to ${money(last.amount)}`;
   }
-  if (view.street === "preflop" && player.seat === view.smallBlindSeat) return "Small blind";
-  if (view.street === "preflop" && player.seat === view.bigBlindSeat) return "Big blind";
+  if (!last && player.seat === view.smallBlindSeat) return "Small blind";
+  if (!last && player.seat === view.bigBlindSeat) return "Big blind";
   return "";
 }
 

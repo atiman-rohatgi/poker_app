@@ -66,6 +66,16 @@
   font-size: calc(var(--u) * 1.95);
 }
 
+/* Several winners, from side pots or ties, need smaller lines to clear the shared cards. */
+.pot:has(.winner-text:nth-child(3)) .winner-text {
+  font-size: calc(var(--u) * 1.4);
+  line-height: 1.25;
+}
+
+.pot:has(.winner-text:nth-child(4)) .winner-text {
+  font-size: calc(var(--u) * 1.1);
+}
+
 .board {
   --card-width: calc(var(--u) * 6);
   display: flex;

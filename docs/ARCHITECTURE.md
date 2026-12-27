@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine and the look of the table are built. They are not connected yet.
+The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine and the table are built and connected. The bots are stand-ins until step 5.
 
 ## Poker words used here
 
@@ -63,13 +63,15 @@ Three rules follow from this:
 | `src/game/pokerGame.ts` | The game engine: our rules on top of the poker library |
 | `src/game/types.ts` | What a move, a player's view and a finished hand look like |
 | `src/table/` | The table, cards, chips, avatars and buttons |
-| `src/preview/` | Made-up hands for judging the look; step 4 removes it |
+| `src/screens/` | The start screen, and the game screen that runs each hand |
+| `src/bots/` | The bots; only a stand-in for now |
 | `testing/` | The referee, rigged decks, test players and hand simulator |
 | `scripts/simulate.ts` | The command that plays thousands of hands |
 
 - **$5 chips:** the library counts in $5 chips, not dollars. This keeps every bet a multiple of $5 and makes the odd chip in a split pot worth $5.
 - **What bots see:** a bot is given a `PlayerView` and nothing else. It is built field by field, so new hidden information cannot slip in.
 - **The referee:** it works out each payout separately, without the library, and compares the two.
+- **All-in hands:** the engine deals the last cards and pays the winner in one go. The screen then replays that moment one card at a time.
 - **Memory:** the library keeps old game states for an undo feature. We clear them before each hand.
 
 ## How the bots work

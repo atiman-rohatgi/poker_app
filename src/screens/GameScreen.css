@@ -1,0 +1,52 @@
+.game {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  min-width: 720px;
+}
+
+.game header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+.game header h1 {
+  margin: 0 8px 0 0;
+  font-size: 18px;
+}
+
+.game header p {
+  flex: 1;
+  margin: 0;
+  color: #a9adb5;
+}
+
+.game header button {
+  padding: 6px 12px;
+  border: 1px solid #3a3f47;
+  border-radius: 8px;
+  background: #1d2025;
+  color: #f4f1ea;
+  font: inherit;
+  cursor: pointer;
+}
+
+.next-hand {
+  padding: calc(var(--u) * 0.85) calc(var(--u) * 2.4);
+  border: 0;
+  border-radius: calc(var(--u) * 0.8);
+  background: #ffd166;
+  color: #2b1d00;
+  font: inherit;
+  font-size: calc(var(--u) * 1.6);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.next-hand:hover {
+  filter: brightness(1.08);
+}

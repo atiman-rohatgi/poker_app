@@ -29,6 +29,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - A "show hands" button reveals everyone's cards once a hand is over, including players who folded. It is on by default and separate from learning mode
 - After folding, the player can watch the hand finish or skip it
 - No time limit on a turn
+- When everyone is all-in, the last shared cards appear one at a time, and the winner is shown after them
 - Shows money won or lost and hands played
 
 ### Bots
@@ -37,10 +38,16 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - They should not seem dumb
 - Four difficulty levels: Beginner, Regular, Strong, Expert
 - One difficulty setting for the whole table; the player changes it, and the app suggests when
-- Styles are shown only in learning mode
+- Maya is cautious, Leo aggressive, Rosa solid and Sam loose. Styles are shown only in learning mode
+- The level is chosen on the start screen, starting on Beginner
 - They take 1 to 2 seconds to act, with a faster setting
 - They buy in again when they run out, so the table stays full
 - They can explain their moves after a hand (version 3.0)
+
+### List of hands (version 1.0)
+
+- A button opens a plain list of the poker hands, from best to worst, with an example of each
+- It is the same for everyone and does not look at the player's own cards; that part is learning mode
 
 ### Learning mode
 
@@ -91,8 +98,4 @@ The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Open questions
 
-New ones are asked at the end of each build step.
-
-| # | Question | Suggested default | Decision |
-| --- | --- | --- | --- |
-| 1 | When everyone is all-in, do the shared cards still to come appear one at a time? | Yes, with a short pause between them | |
+None are blocking version 1.0. New ones are asked at the end of each build step.
