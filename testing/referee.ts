@@ -20,7 +20,18 @@ export function checkHand(result: HandResult): string[] {
     problems.push(`Money changed from $${total("startingStack")} to $${total("endingStack")}.`);
   }
 
-  const expected = expectedStacks(result);
+  const { stacks: expected, pots } = expectedPayouts(result);
+  const describe = (list: ExpectedPot[]) =>
+    list.map(({ amount, awards }) =>
+      `$${amount}: ${[...awards].map(([id, won]) => `${id} $${won}`).sort().join(", ")}`,
+    ).join("; ");
+  const reported = result.pots.map(({ amount, winners }) => ({
+    amount,
+    awards: new Map(winners.map(({ playerId, amount: won }) => [playerId, won])),
+  }));
+  if (describe(reported) !== describe(pots)) {
+    problems.push(`The pots were ${describe(reported)}, but should be ${describe(pots)}.`);
+  }
   for (const player of result.players) {
     if (player.endingStack % SMALLEST_CHIP !== 0) {
       problems.push(`${player.name} has $${player.endingStack}, which chips cannot make.`);
@@ -34,24 +45,26 @@ export function checkHand(result: HandResult): string[] {
   return problems;
 }
 
-function expectedStacks(result: HandResult): Map<string, number> {
+interface ExpectedPot {
+  amount: number;
+  /** What each winner gets from this pot. */
+  awards: Map<string, number>;
+}
+
+function expectedPayouts(result: HandResult): { stacks: Map<string, number>; pots: ExpectedPot[] } {
   const paidIn = replayBets(result);
-  const stacks = new Map(
-    result.players.map(({ id, startingStack }) => [id, startingStack - (paidIn.get(id) ?? 0)]),
-  );
-  const award = (id: string, amount: number) => stacks.set(id, stacks.get(id)! + amount);
+  // The part of the biggest bet that nobody matched goes back, and is not part of any pot.
+  const [most, second] = [...paidIn.values()].sort((a, b) => b - a);
+  for (const [id, amount] of paidIn) if (amount === most) paidIn.set(id, second!);
 
   const live = result.players.filter((player) => !player.folded);
-  if (live.length === 1) {
-    award(live[0]!.id, sum(paidIn.values()));
-    return stacks;
-  }
-
   const seats = result.players.length;
   const leftOfButton = (seat: number) => (seat - result.buttonSeat - 1 + seats) % seats;
-
-  for (const pot of splitIntoPots(paidIn, new Set(live.map(({ id }) => id)))) {
+  const pots = splitIntoPots(paidIn, new Set(live.map(({ id }) => id))).map((pot): ExpectedPot => {
     const contenders = live.filter(({ id }) => pot.contenders.includes(id));
+    if (contenders.length === 1) {
+      return { amount: pot.amount, awards: new Map([[contenders[0]!.id, pot.amount]]) };
+    }
     const scores = new Map(
       contenders.map(({ id, cards }) => [id, bestScore([...cards, ...result.board])]),
     );
@@ -62,11 +75,21 @@ function expectedStacks(result: HandResult): Map<string, number> {
 
     const chips = pot.amount / SMALLEST_CHIP;
     const share = Math.floor(chips / winners.length);
-    winners.forEach(({ id }, i) => {
-      award(id, (share + (i < chips % winners.length ? 1 : 0)) * SMALLEST_CHIP);
-    });
+    return {
+      amount: pot.amount,
+      awards: new Map(winners.map(({ id }, i) => [
+        id, (share + (i < chips % winners.length ? 1 : 0)) * SMALLEST_CHIP,
+      ])),
+    };
+  });
+
+  const stacks = new Map(
+    result.players.map(({ id, startingStack }) => [id, startingStack - (paidIn.get(id) ?? 0)]),
+  );
+  for (const { awards } of pots) {
+    for (const [id, won] of awards) stacks.set(id, stacks.get(id)! + won);
   }
-  return stacks;
+  return { stacks, pots };
 }
 
 /** Adds up what each player put in, starting from the blinds and following every move. */
@@ -158,8 +181,4 @@ function scoreFive(cards: Card[]): number {
     : 0;
 
   return [0, 1, 2, 3, 4].reduce((score, i) => score * 15 + (order[i] ?? 0), category);
-}
-
-function sum(numbers: Iterable<number>): number {
-  return [...numbers].reduce((total, n) => total + n, 0);
 }

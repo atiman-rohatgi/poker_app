@@ -17,7 +17,7 @@
 
 /* Each chip sits slightly above the one before it. */
 .chip-pile .chip + .chip {
-  margin-top: calc(var(--chip-size) * -0.8);
+  margin-top: calc(var(--chip-size) * -0.85);
 }
 
 .chip-pile {

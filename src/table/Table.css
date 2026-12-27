@@ -52,13 +52,31 @@
   white-space: nowrap;
 }
 
-.pot {
-  font-size: calc(var(--u) * 1.75);
+.bet-grows-left {
+  transform: translate(-100%, -50%);
 }
 
-.pot:has(.winner-text) {
+.bet-grows-right {
+  transform: translate(0, -50%);
+}
+
+/* The amount goes above the chips, which leaves room for bets on both sides. The pot stands
+   just above the shared cards and grows upwards. */
+.pot {
   flex-direction: column;
-  gap: 0;
+  gap: calc(var(--u) * 0.1);
+  transform: translate(-50%, -100%);
+  font-size: calc(var(--u) * 1.75);
+  line-height: 1.15;
+}
+
+.winners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .winner-text {
@@ -67,12 +85,12 @@
 }
 
 /* Several winners, from side pots or ties, need smaller lines to clear the shared cards. */
-.pot:has(.winner-text:nth-child(3)) .winner-text {
+.winners:has(.winner-text:nth-child(3)) .winner-text {
   font-size: calc(var(--u) * 1.4);
   line-height: 1.25;
 }
 
-.pot:has(.winner-text:nth-child(4)) .winner-text {
+.winners:has(.winner-text:nth-child(4)) .winner-text {
   font-size: calc(var(--u) * 1.1);
 }
 

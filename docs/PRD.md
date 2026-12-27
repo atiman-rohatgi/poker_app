@@ -26,6 +26,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - Buying in happens only between hands, and only after running out; no topping up
 - Bets go up in steps of $5, the smallest chip
 - If a split pot does not divide evenly, the extra $5 chip goes to the first winner to the left of the dealer button
+- When a hand ends, the message names each pot and its winner if different players won them, and says when a pot was split
 - A "show hands" button reveals everyone's cards once a hand is over, including players who folded. It is on by default and separate from learning mode
 - After folding, the player can watch the hand finish or skip it
 - No time limit on a turn

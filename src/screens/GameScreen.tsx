@@ -6,7 +6,8 @@ import { beforeRunoutEnds, nextCardCount } from "../game/runout.ts";
 import type { PlayerView } from "../game/types.ts";
 import { type PanelTab, SidePanel } from "../learning/SidePanel.tsx";
 import { ActionBar } from "../table/ActionBar.tsx";
-import { money, Table } from "../table/Table.tsx";
+import { money } from "../table/money.ts";
+import { Table } from "../table/Table.tsx";
 import "./GameScreen.css";
 
 const YOU = "you";

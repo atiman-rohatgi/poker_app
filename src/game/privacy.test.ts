@@ -21,7 +21,7 @@ describe("bots cannot cheat", () => {
     const view = table().viewFor("D");
     expect(Object.keys(view).sort()).toEqual([
       "bigBlindSeat", "board", "buttonSeat", "handNumber", "history", "legalMoves", "myCards",
-      "playerId", "players", "pot", "smallBlindSeat", "street", "turn", "winners",
+      "playerId", "players", "pot", "pots", "smallBlindSeat", "street", "turn", "winners",
     ]);
     expect(Object.keys(view.players[0]!).sort()).toEqual([
       "bet", "id", "name", "seat", "shownCards", "stack", "status",

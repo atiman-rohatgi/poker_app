@@ -2,7 +2,7 @@ import { useState } from "react";
 import { potBet } from "../game/potBet.ts";
 import type { Move, PlayerView } from "../game/types.ts";
 import { Chip, CHIPS } from "./Chips.tsx";
-import { money } from "./Table.tsx";
+import { money } from "./money.ts";
 import "./ActionBar.css";
 
 const STEP = CHIPS[0].value;

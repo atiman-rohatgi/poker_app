@@ -2,6 +2,28 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-27: Chips no longer overlap
+
+**Fixed**
+
+- Big bets ran into the pot, which made both hard to read. The pot amount now sits above its chips, and each bet grows away from the middle of the table instead of both ways.
+- Moved the D button and the bets at the left and right seats, so big bets also stay clear of "Skip to the end".
+- Checked 756 layouts, with 3 and 4 bots, bets up to $4,985 and two window sizes. Nothing overlapped.
+
+## 2026-12-27: Clearer winner messages
+
+The owner asked about two hands where two players won. Both were paid correctly, but the message did not say why.
+
+**Done**
+
+- Different winners now get a line for each pot, such as "Main pot $2,060: Sam wins with a flush" and "Side pot $590: Rosa wins with two pair".
+- A tie reads "Split pot $1,215: Leo and Sam tie with a straight", and says who got the extra $5 chip if there was one.
+- The referee now checks every pot, not only the final chip counts. Both hands are kept as tests.
+
+**Decided**
+
+- "Won $590" under a name stays as what the player collected, not their profit on the hand. At a real table you do not see who is up or down.
+
 ## 2026-12-26: Version 2.0 finished
 
 **Decided**

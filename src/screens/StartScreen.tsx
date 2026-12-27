@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CHARACTERS, type Level, LEVEL_NAMES } from "../bots/profiles.ts";
 import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "../game/pokerGame.ts";
 import { Avatar } from "../table/Avatar.tsx";
-import { money } from "../table/Table.tsx";
+import { money } from "../table/money.ts";
 import type { GameSettings } from "./GameScreen.tsx";
 import "./StartScreen.css";
 

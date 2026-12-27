@@ -9,6 +9,7 @@ import type {
   PlayerAtTable,
   PlayerStatus,
   PlayerView,
+  PotResult,
   Street,
   Winner,
 } from "./types.ts";
@@ -179,6 +180,7 @@ export class PokerGame {
       turn: this.turn,
       legalMoves: this.turn === playerId ? this.#legalMoves() : null,
       winners: state.winners && findWinners(state),
+      pots: state.winners && findPots(state),
     };
   }
 
@@ -234,6 +236,7 @@ export class PokerGame {
       })),
       history: pastMoves(state),
       winners: findWinners(state),
+      pots: findPots(state),
     };
   }
 }
@@ -310,6 +313,43 @@ function findWinners(state: GameState): Winner[] {
     });
   }
   return [...winners.values()];
+}
+
+/**
+ * The library pays pot by pot, but does not say which payment came from which pot. This works
+ * out the size of each pot, then matches the payments to them.
+ */
+function findPots(state: GameState): PotResult[] {
+  const payments = [...(state.winners ?? [])];
+  const [main, ...sides] = potSizes(state).map((size): PotResult => ({ amount: toDollars(size), winners: [] }));
+  // The library pays the side pots first and the main pot last.
+  for (const pot of [...sides, main!]) {
+    let left = pot.amount;
+    while (left > 0 && payments.length > 0) {
+      const { seat, amount, hand, handRank } = payments.shift()!;
+      pot.winners.push({
+        playerId: state.players[seat]!.id,
+        amount: toDollars(amount),
+        handName: hand && hand.length === 5 ? handName(handRank, [...hand]) : null,
+      });
+      left -= toDollars(amount);
+    }
+  }
+  return [main!, ...sides];
+}
+
+/** In chips. A new pot starts wherever a player still in the hand could not put in any more. */
+function potSizes(state: GameState): number[] {
+  const players = seated(state);
+  const live = players.filter(({ status }) => status === "ACTIVE" || status === "ALL_IN");
+  const limits = [...new Set(live.map((player) => player.totalInvestedThisHand))].sort((a, b) => a - b);
+  return limits.map((limit, i) => {
+    const from = limits[i - 1] ?? 0;
+    const to = i === limits.length - 1 ? Infinity : limit;
+    return players.reduce(
+      (sum, { totalInvestedThisHand: paid }) => sum + Math.min(paid, to) - Math.min(paid, from), 0,
+    );
+  });
 }
 
 function handName(name: string | null, cards: Card[]): string | null {

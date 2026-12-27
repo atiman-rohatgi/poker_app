@@ -14,6 +14,7 @@ export function beforeRunoutEnds(final: PlayerView, cardsShown: number): PlayerV
     pot: winners.reduce((sum, { amount }) => sum + amount, 0),
     players: final.players.map((player) => ({ ...player, stack: player.stack - wonBy(player.id) })),
     winners: null,
+    pots: null,
   };
 }
 

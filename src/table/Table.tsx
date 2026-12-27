@@ -2,7 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Card, HandResult, PlayerAtTable, PlayerView } from "../game/types.ts";
 import { Avatar } from "./Avatar.tsx";
 import { ChipPiles } from "./Chips.tsx";
+import { money } from "./money.ts";
 import { CardBack, PlayingCard } from "./PlayingCard.tsx";
+import { winnerMessage } from "./winnerMessage.ts";
 import "./Table.css";
 
 type Point = [x: number, y: number];
@@ -11,24 +13,36 @@ type Point = [x: number, y: number];
 interface Spot {
   player: Point;
   cards: Point;
+  /** Big bets are wide, so each one starts at this point and grows towards `betGrows`. */
   bet: Point;
+  betGrows: "left" | "right";
   button: Point;
 }
 
-const YOU: Spot = { player: [50, 51.8], cards: [50, 42.2], bet: [63, 40], button: [39.5, 43] };
-const LEFT: Spot = { player: [8, 26], cards: [20, 25], bet: [26.5, 33.5], button: [18, 32.5] };
-const TOP_LEFT: Spot = { player: [28, 6], cards: [39.5, 10.6], bet: [33, 18.5], button: [22, 14.5] };
-const TOP: Spot = { player: [44, 6], cards: [55.5, 10.6], bet: [70, 12.5], button: [36, 11.5] };
-const TOP_RIGHT: Spot = { player: [72, 6], cards: [60.5, 10.6], bet: [67, 18.5], button: [78, 14.5] };
-const RIGHT: Spot = { player: [92, 26], cards: [80, 25], bet: [73.5, 33.5], button: [82, 32.5] };
+const YOU: Spot = {
+  player: [50, 51.8], cards: [50, 42.2], bet: [59, 40], betGrows: "right", button: [39.5, 43],
+};
+const LEFT: Spot = {
+  player: [8, 26], cards: [20, 25], bet: [17.5, 33.5], betGrows: "right", button: [14.9, 31],
+};
+const TOP_LEFT: Spot = {
+  player: [28, 6], cards: [39.5, 10.6], bet: [39.5, 18.2], betGrows: "left", button: [22, 14.5],
+};
+const TOP: Spot = {
+  player: [44, 6], cards: [55.5, 10.3], bet: [62, 14.5], betGrows: "right", button: [36, 11.5],
+};
+const TOP_RIGHT: Spot = {
+  player: [72, 6], cards: [60.5, 10.6], bet: [60.5, 18.2], betGrows: "right", button: [78, 14.5],
+};
+const RIGHT: Spot = {
+  player: [92, 26], cards: [80, 25], bet: [82.5, 33.5], betGrows: "left", button: [85.1, 31],
+};
 
 /** Clockwise from you, for 3 and 4 bots. */
 const SPOTS: Record<number, Spot[]> = {
   4: [YOU, LEFT, TOP, RIGHT],
   5: [YOU, LEFT, TOP_LEFT, TOP_RIGHT, RIGHT],
 };
-
-export const money = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
 interface TableProps {
   view: PlayerView;
@@ -53,17 +67,21 @@ export function Table({ view, revealed, children }: TableProps) {
           <div className="table-felt" />
         </div>
 
-        <At point={[50, 17.8]} className="pot">
-          {view.winners ? (
-            <WinnerText view={view} />
-          ) : (
-            <>
-              {/* Bets stay in front of the players until the round ends. */}
-              <ChipPiles amount={view.pot - betsOnTable} />
-              <span>Pot {money(view.pot)}</span>
-            </>
-          )}
-        </At>
+        {view.winners ? (
+          <At point={[50, 17.8]} className="winners">
+            {winnerMessage(view).map((line) => (
+              <span className="winner-text" key={line}>
+                {line}
+              </span>
+            ))}
+          </At>
+        ) : (
+          <At point={[50, 20.6]} className="pot">
+            <span>Pot {money(view.pot)}</span>
+            {/* Bets stay in front of the players until the round ends. */}
+            <ChipPiles amount={view.pot - betsOnTable} />
+          </At>
+        )}
 
         <At point={[50, 25]} className="board">
           {[0, 1, 2, 3, 4].map((i) => {
@@ -98,7 +116,7 @@ export function Table({ view, revealed, children }: TableProps) {
                 <Seat player={player} view={view} />
               </At>
               {player.bet > 0 && (
-                <At point={spot.bet} className="bet">
+                <At point={spot.bet} className={`bet bet-grows-${spot.betGrows}`}>
                   <ChipPiles amount={player.bet} />
                   <span>{money(player.bet)}</span>
                 </At>
@@ -191,25 +209,3 @@ function seatNote(player: PlayerAtTable, view: PlayerView): string {
   if (!last && player.seat === view.bigBlindSeat) return "Big blind";
   return "";
 }
-
-function WinnerText({ view }: { view: PlayerView }) {
-  return view.winners!.map(({ playerId, amount, handName }) => {
-    const { name } = view.players.find(({ id }) => id === playerId)!;
-    const verb = playerId === view.playerId ? "win" : "wins";
-    return (
-      <span className="winner-text" key={playerId}>
-        {name} {verb} {money(amount)}
-        {handName && ` with ${HAND_PHRASES[handName] ?? handName.toLowerCase()}`}
-      </span>
-    );
-  });
-}
-
-const HAND_PHRASES: Record<string, string> = {
-  "One Pair": "a pair",
-  Straight: "a straight",
-  Flush: "a flush",
-  "Full House": "a full house",
-  "Straight Flush": "a straight flush",
-  "Royal Flush": "a royal flush",
-};

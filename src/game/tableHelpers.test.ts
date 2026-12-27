@@ -35,6 +35,7 @@ describe("showing the last cards one by one", () => {
     const early = beforeRunoutEnds(final, 3);
     expect(early.board).toEqual(["2c", "7d", "9c"]);
     expect(early.winners).toBeNull();
+    expect(early.pots).toBeNull();
     expect(early.pot).toBe(2410);
     expect(early.players.map(({ stack }) => stack)).toEqual([0, 0, 990, 0]);
     // All-in hands are turned face up while the last cards are dealt.

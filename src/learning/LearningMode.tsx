@@ -1,7 +1,7 @@
 import { opponentsLeft } from "../bots/moves.ts";
 import { callPrice } from "../game/callPrice.ts";
 import type { PlayerView } from "../game/types.ts";
-import { money } from "../table/Table.tsx";
+import { money } from "../table/money.ts";
 import { type CallVerdict, judgeCall, percent, steadyWinChance } from "./odds.ts";
 import "./LearningMode.css";
 

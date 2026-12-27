@@ -53,6 +53,13 @@ export interface Winner {
   bestCards: Card[] | null;
 }
 
+/** One pot and who won it. There are several when a player runs out of chips early. */
+export interface PotResult {
+  amount: number;
+  /** More than one player when they tied. `handName` is null when everyone else in it folded. */
+  winners: { playerId: string; amount: number; handName: string | null }[];
+}
+
 /**
  * Everything one player is allowed to know. Bots receive this and nothing else,
  * so any field added here must be public or belong to the viewing player.
@@ -75,6 +82,8 @@ export interface PlayerView {
   /** This player's options, or null when it is not their turn. */
   legalMoves: LegalMoves | null;
   winners: Winner[] | null;
+  /** The main pot first, then any side pots, or null until the hand is over. */
+  pots: PotResult[] | null;
 }
 
 /** The full record of a finished hand, including cards nobody showed. Never give this to a bot. */
@@ -93,4 +102,5 @@ export interface HandResult {
   }[];
   history: PastMove[];
   winners: Winner[];
+  pots: PotResult[];
 }

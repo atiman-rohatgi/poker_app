@@ -42,5 +42,9 @@ test("notices when a hand is paid out wrongly", () => {
     winner.endingStack -= 5;
     wrong.players.find((player) => player !== winner)!.endingStack += 5;
     expect(checkHand(wrong)).toHaveLength(2);
+
+    const wrongPot = structuredClone(result);
+    wrongPot.pots[0]!.winners[0]!.playerId = "someone else";
+    expect(checkHand(wrongPot)).toHaveLength(1);
   }
 });
