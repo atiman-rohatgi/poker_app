@@ -65,6 +65,13 @@ export function handChances(myCards: Card[], board: Card[]): HandChance[] | null
   }));
 }
 
+/** Rounded for reading, without calling something certain or impossible when it is not. */
+export function percent(chance: number): string {
+  if (chance > 0 && chance < 0.01) return "Under 1%";
+  if (chance > 0.99 && chance < 1) return "Over 99%";
+  return `${Math.round(chance * 100)}%`;
+}
+
 /** Such as "Top 6% of starting hands". Weak hands count from the bottom instead. */
 export function rateStartingHand(myCards: Card[]): string {
   const share = startingHandRank(myCards);

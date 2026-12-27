@@ -1,0 +1,64 @@
+.my-hands li {
+  display: grid;
+  grid-template-columns: 124px 1fr 76px;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+
+.my-hands li + li {
+  border-top: 1px solid #2b2f36;
+}
+
+.chance-name strong {
+  display: block;
+  font-size: 14px;
+}
+
+.chance-name span {
+  display: block;
+  color: #ffd166;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.chance-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #2b2f36;
+}
+
+.chance-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #ffd166;
+}
+
+.chance-number {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.my-hands .impossible {
+  color: #7d828b;
+}
+
+.my-hands .impossible .chance-number {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.my-hands .impossible .chance-bar {
+  visibility: hidden;
+}
+
+.panel .starting-hand {
+  margin-top: 14px;
+  color: #ffd166;
+  font-size: 20px;
+  font-weight: 700;
+}

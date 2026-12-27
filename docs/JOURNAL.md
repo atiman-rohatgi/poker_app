@@ -2,6 +2,19 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Version 2.0, step 2: My hands
+
+**Done**
+
+- The "Hand rankings" button is now "Hand guide". It opens a panel with three tabs: Rankings, My hands and Learning mode.
+- "My hands" shows the chance of finishing with each hand, and marks the one you have now. Before the flop it rates your two cards.
+- When everyone is all-in, the panel only uses the cards already turned over, so it never gives away the next one.
+- After you fold it keeps going, so you can see what you could have had.
+
+**Next**
+
+- Step 3: the Learning mode tab.
+
 ## 2026-12-26: Version 2.0, step 1: the maths
 
 **Decided**

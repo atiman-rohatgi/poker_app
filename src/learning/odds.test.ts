@@ -5,7 +5,7 @@ import { callPrice } from "../game/callPrice.ts";
 import { PokerGame } from "../game/pokerGame.ts";
 import type { Card } from "../game/types.ts";
 import { HAND_RANKINGS } from "../table/handRankings.ts";
-import { handChances, judgeCall, rateStartingHand } from "./odds.ts";
+import { handChances, judgeCall, percent, rateStartingHand } from "./odds.ts";
 
 const DECK = [..."23456789TJQKA"].flatMap((rank) => [..."shdc"].map((suit) => rank + suit));
 const chances = (cards: string, board: string) => {
@@ -63,6 +63,10 @@ describe("the chance of each hand", () => {
     expect(chances("As Ks", "Qs Js Ts 2h 3d")["Royal flush"]).toBe(1);
     expect(handChances(["As", "Ks"], [])).toBeNull();
   });
+});
+
+test("never rounds a small chance to nothing, or a big one to certain", () => {
+  expect([0, 0.0009, 0.348, 0.996, 1].map(percent)).toEqual(["0%", "Under 1%", "35%", "Over 99%", "100%"]);
 });
 
 test("rates starting hands from the top or the bottom", () => {

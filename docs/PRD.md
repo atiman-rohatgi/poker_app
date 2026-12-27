@@ -51,7 +51,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 
 ### Learning mode (version 2.0)
 
-One side panel with three tabs. It can be opened and closed at any time, and stays on the last tab used.
+One side panel with three tabs, opened by the "Hand guide" button. It can be opened and closed at any time, and stays on the last tab used.
 
 - **Rankings:** the plain list of hands from version 1.0. This is the tab it opens on first
 - **My hands:** the same list in the same order, with the chance of finishing with each hand. Hands that are no longer possible are greyed out. Before the flop it shows a starting-hand rating instead, such as "Top 6% of starting hands"

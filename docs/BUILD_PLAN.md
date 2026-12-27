@@ -1,6 +1,6 @@
 # Build plan
 
-Last updated: 2026-12-26. Version 1.0 is finished. Version 2.0, step 1 is done. Step 2 is next.
+Last updated: 2026-12-26. Version 1.0 is finished. Version 2.0, steps 1 and 2 are done. Step 3 is next.
 
 ## How we work
 

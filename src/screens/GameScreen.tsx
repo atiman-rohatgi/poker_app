@@ -4,8 +4,8 @@ import { type Character, type Level, LEVEL_NAMES } from "../bots/profiles.ts";
 import { BUY_IN, PokerGame } from "../game/pokerGame.ts";
 import { beforeRunoutEnds, nextCardCount } from "../game/runout.ts";
 import type { PlayerView } from "../game/types.ts";
+import { type PanelTab, SidePanel } from "../learning/SidePanel.tsx";
 import { ActionBar } from "../table/ActionBar.tsx";
-import { HandRankings } from "../table/HandRankings.tsx";
 import { money, Table } from "../table/Table.tsx";
 import "./GameScreen.css";
 
@@ -55,7 +55,8 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
     runout: null,
   }));
   const [showHands, setShowHands] = useState(true);
-  const [showRankings, setShowRankings] = useState(false);
+  const [showPanel, setShowPanel] = useState(false);
+  const [panelTab, setPanelTab] = useState<PanelTab>("rankings");
   const [profitBefore, setProfitBefore] = useState(0);
 
   /** Runs a change on the game, then shows what happened. */
@@ -122,10 +123,10 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
         </p>
         <button
           type="button"
-          aria-expanded={showRankings}
-          onClick={() => setShowRankings(!showRankings)}
+          aria-expanded={showPanel}
+          onClick={() => setShowPanel(!showPanel)}
         >
-          Hand rankings
+          Hand guide
         </button>
         <button type="button" aria-pressed={showHands} onClick={() => setShowHands(!showHands)}>
           Show hands: {showHands ? "on" : "off"}
@@ -147,7 +148,14 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
             </button>
           )}
         </Table>
-        {showRankings && <HandRankings onClose={() => setShowRankings(false)} />}
+        {showPanel && (
+          <SidePanel
+            view={shownView}
+            tab={panelTab}
+            onTab={setPanelTab}
+            onClose={() => setShowPanel(false)}
+          />
+        )}
       </div>
       <ActionBar
         key={`${view.handNumber}-${view.history.length}`}

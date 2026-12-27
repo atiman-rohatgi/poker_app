@@ -1,0 +1,67 @@
+.panel {
+  --panel-width: 340px;
+  flex: none;
+  width: var(--panel-width);
+  overflow: hidden auto;
+  border-left: 1px solid #2b2f36;
+  background: #1a1d21;
+  animation: panel-open 200ms ease-out;
+}
+
+@keyframes panel-open {
+  from {
+    width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+/* Keeps its full width while the panel opens, so the text does not wrap. */
+.panel-content {
+  box-sizing: border-box;
+  width: var(--panel-width);
+  padding: 8px 18px;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-top button {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #b9bdc4;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-top button:hover {
+  color: #f4f1ea;
+}
+
+.panel-top [aria-selected="true"] {
+  background: #33383f;
+  color: #f4f1ea;
+}
+
+.panel ol {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel p {
+  margin: 4px 0 0;
+  color: #b9bdc4;
+  font-size: 12px;
+}

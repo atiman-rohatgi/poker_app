@@ -9,7 +9,7 @@
  */
 import { parseArgs } from "node:util";
 import { winChance } from "../src/bots/handStrength.ts";
-import { handChances, judgeCall, rateStartingHand } from "../src/learning/odds.ts";
+import { handChances, judgeCall, percent, rateStartingHand } from "../src/learning/odds.ts";
 
 const { values } = parseArgs({
   options: {
@@ -36,7 +36,6 @@ if (all.some((card) => !/^[2-9TJQKA][shdc]$/.test(card)) || new Set(all).size !=
 if (![1, 2, 3, 4].includes(opponents)) fail("--opponents must be from 1 to 4.");
 if (values.call && !(cost > 0 && toWin > 0)) fail("--call needs a --pot, both above 0.");
 
-const percent = (n: number) => (n > 0 && n < 0.01 ? "under 1%" : `${Math.round(n * 100)}%`);
 console.log(`\n${rateStartingHand(cards)}\n`);
 for (const { name, chance, current } of handChances(cards, board) ?? []) {
   console.log(`  ${name.padEnd(16)} ${(chance === 0 ? "-" : percent(chance)).padStart(8)}${current ? "   you have this now" : ""}`);

@@ -65,7 +65,7 @@ Three rules follow from this:
 | `src/table/` | The table, cards, chips, avatars, buttons and the list of hand rankings |
 | `src/screens/` | The start screen, and the game screen that runs each hand |
 | `src/bots/` | The bots: `beginner.ts` and `regular.ts` are the levels, `profiles.ts` holds the styles and characters |
-| `src/learning/` | The odds shown to the player: the chance of each hand, and whether a call is worth it |
+| `src/learning/` | The side panel with its tabs, and the odds it shows: the chance of each hand, and whether a call is worth it |
 | `testing/` | The referee, rigged decks, test players and hand simulator |
 | `scripts/simulate.ts` | The command that plays thousands of hands and checks the rules |
 | `scripts/compare.ts` | The command that plays bots against each other to see which wins |
