@@ -2,7 +2,7 @@
 
 A website for practising Texas Hold'em against bots, with an optional learning mode that helps you read your hand as you play.
 
-**Status:** version 1.0 is finished. Version 1.1 (saving) is next. You can play full hands against Beginner and Regular bots.
+**Status:** version 1.0 is finished. Version 2.0 (learning mode) is being built. You can play full hands against Beginner and Regular bots.
 
 ## The idea
 
@@ -16,11 +16,10 @@ A website for practising Texas Hold'em against bots, with an optional learning m
 | Version | What you can do at the end of it | Status |
 | --- | --- | --- |
 | 1.0 Playable game | Play full hands against Beginner and Regular bots, with chips, blinds and side pots | Done |
-| 1.1 Saving | Close the tab and carry on later, with a history of your results | Next |
-| 2.0 Learning mode | See which hands your own cards can still make, and switch it on or off | Planned |
-| 3.0 Smarter bots and coaching | Play Strong and Expert bots, see your chance of winning, get recommendations, and have bots explain their moves | Planned |
+| 2.0 Learning mode | See the chance of each hand, your chance of winning, and whether a call is worth it | In progress |
+| 3.0 Smarter bots and coaching | Play Strong and Expert bots, get recommendations, and have bots explain their moves | Planned |
 | 4.0 Review and polish | Look back at past hands, add sound and animation | Planned |
-| Later | Tournaments, a drawn person as the dealer | Ideas |
+| Later | An AI coach and AI players, accounts and a saved history of your games, tournaments, a drawn person as the dealer | Ideas |
 
 ## Documents
 
@@ -64,6 +63,12 @@ Play the bots against each other to see which win:
 
 ```bash
 fnm exec --using=24 npm run compare
+```
+
+Work out the odds for any hand:
+
+```bash
+fnm exec --using=24 npm run odds -- --cards Ks,Js --board Qs,Td,4s --opponents 2 --pot 150 --call 50
 ```
 
 `npm install` warns that the poker library wants npm 12.2 or newer. The warning can be ignored; the library is tested here with npm 11.

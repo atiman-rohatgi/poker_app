@@ -1,3 +1,4 @@
+import { callPrice } from "../game/callPrice.ts";
 import { BIG_BLIND } from "../game/pokerGame.ts";
 import { potBet } from "../game/potBet.ts";
 import type { Move, PlayerView } from "../game/types.ts";
@@ -70,12 +71,12 @@ function afterFlop(view: PlayerView, style: Style, random: () => number): Move {
   // Winning against three players is harder than against one. This puts both on one scale:
   // the chance of beating each single opponent.
   const strength = chance ** (1 / opponents);
-  const { callAmount } = view.legalMoves!;
   // The size never depends on the hand, so it gives nothing away.
   const share = pick([0.5, 0.65, 0.8], random);
   const bet = () => raiseTo(view, potBet(view, share) ?? 0);
 
-  if (callAmount === 0) {
+  const price = callPrice(view);
+  if (!price) {
     if (strength > 0.68 && random() < style.aggression) return bet();
     // Bluffs work best against few players, and when the hand can still improve.
     const fewPlayers = [0, 1, 0.4, 0.1][opponents] ?? 0;
@@ -88,12 +89,10 @@ function afterFlop(view: PlayerView, style: Style, random: () => number): Move {
   const raiseLine = 0.86 + 0.04 * (raises - 1);
   if (strength > raiseLine && random() < style.aggression) return bet();
 
-  // Calling must win at least this often to break even.
-  const breakEven = callAmount / (view.pot + callAmount);
   // Players who bet big or raise rarely have random cards, so ask for a bit more.
-  const betSize = callAmount / Math.max(view.pot - callAmount, BIG_BLIND);
+  const betSize = price.cost / Math.max(price.toWin - price.cost, BIG_BLIND);
   const safety = (0.04 + 0.08 * Math.min(betSize, 1.5) + 0.06 * (raises - 1)) * style.caution;
-  if (chance > breakEven + safety) return checkOrCall(view);
+  if (chance > price.chanceNeeded + safety) return checkOrCall(view);
 
   const bluffRaise = opponents === 1 && raises === 1 && random() < style.bluff * 0.08;
   return bluffRaise ? bet() : checkOrFold(view);

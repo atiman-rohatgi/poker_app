@@ -2,6 +2,26 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Version 2.0, step 1: the maths
+
+**Decided**
+
+- Learning mode is next. What it includes is in [PRD.md](PRD.md#learning-mode-version-20).
+- Showing cards that would help, and showing the bots' styles, were considered and dropped.
+
+**Done**
+
+- The chance of finishing with each hand is exact, because it tries every possible turn and river. It matches published odds and our own referee.
+- Added `npm run odds` to check any hand by typing it in.
+
+**Fixed**
+
+- When a bot had fewer chips than the bet, it counted money it could not win, so calling looked cheaper than it was. The bots and learning mode now share one correct sum.
+
+**Next**
+
+- Step 2: the panel with three tabs.
+
 ## 2026-12-26: Version 1.0 accepted
 
 - The owner played it and it works as expected.
@@ -9,7 +29,13 @@ A record of what we discussed and decided, newest entry first.
 
 **Next**
 
-- Agree how saving should work, then start version 1.1.
+- Choose the next version.
+
+**Decided**
+
+- Version 1.1 (saving) is dropped for now, because the game only runs on this laptop and does not need logins.
+- If it comes back: a username and password, one saved result per game instead of carrying on an old game, and PGlite, a small Postgres that runs inside the project.
+- AI agents wait until later. If they come back, the order is an AI coach that uses our odds calculator, then one AI player measured against our bots.
 
 ## 2026-12-26: Step 6, finishing version 1.0
 

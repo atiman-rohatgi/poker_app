@@ -65,6 +65,7 @@ Three rules follow from this:
 | `src/table/` | The table, cards, chips, avatars, buttons and the list of hand rankings |
 | `src/screens/` | The start screen, and the game screen that runs each hand |
 | `src/bots/` | The bots: `beginner.ts` and `regular.ts` are the levels, `profiles.ts` holds the styles and characters |
+| `src/learning/` | The odds shown to the player: the chance of each hand, and whether a call is worth it |
 | `testing/` | The referee, rigged decks, test players and hand simulator |
 | `scripts/simulate.ts` | The command that plays thousands of hands and checks the rules |
 | `scripts/compare.ts` | The command that plays bots against each other to see which wins |
@@ -73,6 +74,7 @@ Three rules follow from this:
 - **What bots see:** a bot is given a `PlayerView` and nothing else. It is built field by field, so new hidden information cannot slip in.
 - **The referee:** it works out each payout separately, without the library, and compares the two.
 - **All-in hands:** the engine deals the last cards and pays the winner in one go. The screen then replays that moment one card at a time.
+- **The price of a call:** `src/game/callPrice.ts` works it out once, for the bots and for learning mode. A player short of chips can only win as much from each opponent as they put in, so the rest of a big bet is left out.
 - **Memory:** the library keeps old game states for an undo feature. We clear them before each hand.
 
 ## How the bots work

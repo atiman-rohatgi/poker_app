@@ -1,6 +1,6 @@
-# Build plan for version 1.0
+# Build plan
 
-Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is done. Step 5 is done. Step 6 is done. Version 1.0 is finished.
+Last updated: 2026-12-26. Version 1.0 is finished. Version 2.0, step 1 is done. Step 2 is next.
 
 ## How we work
 
@@ -9,7 +9,18 @@ Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4
 - Once a step is approved it is committed to `main`. It is pushed to GitHub only when asked.
 - Decisions go in the journal.
 
-## Steps
+## Version 2.0: learning mode
+
+What it includes is in [PRD.md](PRD.md#learning-mode-version-20). Nothing new is installed.
+
+| Step | What gets built | How you check it |
+| --- | --- | --- |
+| 1. The maths | The chance of each hand, the chance of winning, and whether a call is worth it | Try hands with `npm run odds`, and read the test results |
+| 2. My hands | The panel with three tabs, with "My hands" working | Play a few hands with it open |
+| 3. Learning mode | Chance of winning, and whether a call is worth it | Play and see if the numbers make sense |
+| 4. Let me guess | The guessing switch, and final fixes | Play a proper session |
+
+## Version 1.0: the playable game
 
 | Step | What gets built | How you check it |
 | --- | --- | --- |

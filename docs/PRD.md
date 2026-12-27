@@ -38,7 +38,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - They should not seem dumb
 - Four difficulty levels: Beginner, Regular, Strong, Expert
 - One difficulty setting for the whole table; the player changes it, and the app suggests when
-- Maya is cautious, Leo aggressive, Rosa solid and Sam loose. Styles are shown only in learning mode
+- Maya is cautious, Leo aggressive, Rosa solid and Sam loose. The game does not show the styles
 - The level is chosen on the start screen, starting on Beginner
 - They take 1 to 2 seconds to act, on purpose, so it feels like playing real people. There is no faster setting
 - They buy in again when they run out, so the table stays full
@@ -49,12 +49,16 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - A button opens a plain list of the poker hands, from best to worst, with an example of each
 - It is the same for everyone and does not look at the player's own cards; that part is learning mode
 
-### Learning mode
+### Learning mode (version 2.0)
 
-- A panel at the side of the table that can be switched on and off, including during a hand
-- First version: lists the poker hands, from high card to royal flush
-- The player works out their hand first, then clicks to check
-- Later: chance of winning and recommendations, with the player guessing their chance before seeing it
+One side panel with three tabs. It can be opened and closed at any time, and stays on the last tab used.
+
+- **Rankings:** the plain list of hands from version 1.0. This is the tab it opens on first
+- **My hands:** the same list in the same order, with the chance of finishing with each hand. Hands that are no longer possible are greyed out. Before the flop it shows a starting-hand rating instead, such as "Top 6% of starting hands"
+- **Learning mode:** the chance of winning now and, when someone has bet, the chance needed and whether a call is "Worth it", "Close" (within 5 points of break-even) or "Not worth it"
+- The chance of winning assumes opponents could hold any cards, the same as the bots do, and says so
+- **Let me guess:** a switch. After the flop and again after the turn, the player picks the hand they are most likely to finish with before seeing the percentages, with a running score
+- Not included: cards that would help, and the bots' styles
 
 ### Table
 

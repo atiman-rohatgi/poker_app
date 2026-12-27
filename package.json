@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "simulate": "node scripts/simulate.ts",
-    "compare": "node scripts/compare.ts"
+    "compare": "node scripts/compare.ts",
+    "odds": "node scripts/odds.ts"
   },
   "dependencies": {
     "@pokertools/engine": "2.1.2",
