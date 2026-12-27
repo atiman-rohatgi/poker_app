@@ -18,6 +18,7 @@ The owner asked about two hands where two players won. Both were paid correctly,
 
 - Different winners now get a line for each pot, such as "Main pot $2,060: Sam wins with a flush" and "Side pot $590: Rosa wins with two pair".
 - A tie reads "Split pot $1,215: Leo and Sam tie with a straight", and says who got the extra $5 chip if there was one.
+- Winning without a showdown now says so: "Leo wins $330, everyone else folded".
 - The referee now checks every pot, not only the final chip counts. Both hands are kept as tests.
 
 **Decided**

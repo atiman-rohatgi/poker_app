@@ -19,7 +19,7 @@ export function winnerMessage({ pots, players, playerId, buttonSeat }: PlayerVie
     const names = namesIn(main!);
     const how = withHand(main!);
     if (names.length === 1) {
-      return [`${names[0]} ${main!.winners[0]!.playerId === playerId ? "win" : "wins"} ${money(total)}${how}`];
+      return [`${names[0]} ${main!.winners[0]!.playerId === playerId ? "win" : "wins"} ${money(total)}${how || ", everyone else folded"}`];
     }
     const lines = [`Split pot ${money(total)}: ${list(names)} tie${how}`];
     const shares = main!.winners.map(({ amount }) => amount);

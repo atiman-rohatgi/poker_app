@@ -116,8 +116,8 @@ describe("other endings", () => {
     ]);
   });
 
-  test("winning because everyone folded keeps the short message", () => {
+  test("says when someone won because everyone else folded", () => {
     const moves: [string, Move][] = [["Sam", raiseTo(30)], ["You", fold], ["Leo", fold], ["Rosa", fold]];
-    expect(play(seats(NAMES, [1000, 1000, 1000, 1000]), LOW, moves)).toEqual(["Sam wins $25"]);
+    expect(play(seats(NAMES, [1000, 1000, 1000, 1000]), LOW, moves)).toEqual(["Sam wins $25, everyone else folded"]);
   });
 });
