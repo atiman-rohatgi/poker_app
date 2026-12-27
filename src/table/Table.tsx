@@ -15,7 +15,7 @@ interface Spot {
   button: Point;
 }
 
-const YOU: Spot = { player: [50, 51.8], cards: [50, 42.2], bet: [50, 33.2], button: [39.5, 43] };
+const YOU: Spot = { player: [50, 51.8], cards: [50, 42.2], bet: [63, 40], button: [39.5, 43] };
 const LEFT: Spot = { player: [8, 26], cards: [20, 25], bet: [26.5, 33.5], button: [18, 32.5] };
 const TOP_LEFT: Spot = { player: [28, 6], cards: [39.5, 10.6], bet: [33, 18.5], button: [22, 14.5] };
 const TOP: Spot = { player: [44, 6], cards: [55.5, 10.6], bet: [70, 12.5], button: [36, 11.5] };

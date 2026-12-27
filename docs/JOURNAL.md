@@ -2,6 +2,18 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 6, finishing version 1.0
+
+**Done**
+
+- Added a "Hand rankings" panel that can stay open while you play. A test checks the examples are in the right order.
+- Added "Skip to the end" after you fold.
+- The top bar shows hands played and money won or lost. The total only changes when a hand is over, so it never gives away a result early.
+
+**Next**
+
+- Play a proper session. Any feedback is handled before starting version 1.1.
+
 ## 2026-12-26: Step 5, the bots
 
 **Done**

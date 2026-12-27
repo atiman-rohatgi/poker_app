@@ -62,7 +62,7 @@ Three rules follow from this:
 | --- | --- |
 | `src/game/pokerGame.ts` | The game engine: our rules on top of the poker library |
 | `src/game/types.ts` | What a move, a player's view and a finished hand look like |
-| `src/table/` | The table, cards, chips, avatars and buttons |
+| `src/table/` | The table, cards, chips, avatars, buttons and the list of hand rankings |
 | `src/screens/` | The start screen, and the game screen that runs each hand |
 | `src/bots/` | The bots: `beginner.ts` and `regular.ts` are the levels, `profiles.ts` holds the styles and characters |
 | `testing/` | The referee, rigged decks, test players and hand simulator |

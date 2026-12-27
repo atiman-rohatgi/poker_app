@@ -1,6 +1,6 @@
 # Build plan for version 1.0
 
-Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is done. Step 5 is done. Step 6 is next. Version 1.0 is finished when step 6 is done.
+Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is done. Step 5 is done. Step 6 is done. Version 1.0 is being tried out, and any feedback is handled before version 1.1.
 
 ## How we work
 

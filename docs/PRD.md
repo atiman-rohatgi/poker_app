@@ -40,7 +40,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 - One difficulty setting for the whole table; the player changes it, and the app suggests when
 - Maya is cautious, Leo aggressive, Rosa solid and Sam loose. Styles are shown only in learning mode
 - The level is chosen on the start screen, starting on Beginner
-- They take 1 to 2 seconds to act, with a faster setting
+- They take 1 to 2 seconds to act, on purpose, so it feels like playing real people. There is no faster setting
 - They buy in again when they run out, so the table stays full
 - They can explain their moves after a hand (version 3.0)
 

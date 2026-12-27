@@ -5,6 +5,7 @@ import { BUY_IN, PokerGame } from "../game/pokerGame.ts";
 import { beforeRunoutEnds, nextCardCount } from "../game/runout.ts";
 import type { PlayerView } from "../game/types.ts";
 import { ActionBar } from "../table/ActionBar.tsx";
+import { HandRankings } from "../table/HandRankings.tsx";
 import { money, Table } from "../table/Table.tsx";
 import "./GameScreen.css";
 
@@ -19,6 +20,12 @@ interface Shown {
 }
 
 const idOf = ({ name }: Character) => name.toLowerCase();
+
+/** Such as "up $340". */
+function describeProfit(profit: number): string {
+  if (profit === 0) return "even";
+  return `${profit > 0 ? "up" : "down"} ${money(Math.abs(profit))}`;
+}
 
 function newGame(bots: Character[]): PokerGame {
   const game = new PokerGame({
@@ -48,6 +55,8 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
     runout: null,
   }));
   const [showHands, setShowHands] = useState(true);
+  const [showRankings, setShowRankings] = useState(false);
+  const [profitBefore, setProfitBefore] = useState(0);
 
   /** Runs a change on the game, then shows what happened. */
   const update = (change: () => void) => {
@@ -58,13 +67,16 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
     setShown({ view: next, runout: allInRunout ? cardsBefore : null });
   };
 
+  /** Lets the bot whose turn it is make its move. */
+  const playBot = (bot: Character) => {
+    game.act(idOf(bot), chooseMove(game.viewFor(idOf(bot)), { level, style: bot.style }));
+  };
+  const botToAct = () => bots.find((bot) => idOf(bot) === game.turn);
+
   useEffect(() => {
-    const bot = bots.find((character) => idOf(character) === view.turn);
+    const bot = botToAct();
     if (!bot) return;
-    const timer = setTimeout(() => {
-      const move = chooseMove(game.viewFor(idOf(bot)), { level, style: bot.style });
-      update(() => game.act(idOf(bot), move));
-    }, botPause());
+    const timer = setTimeout(() => update(() => playBot(bot)), botPause());
     return () => clearTimeout(timer);
   }, [view]);
 
@@ -81,19 +93,40 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
   const handOver = shownView.winners !== null;
   const outOfChips = handOver && game.stackOf(YOU) === 0;
 
-  const nextHand = () =>
+  const folded = view.players.find(({ id }) => id === YOU)!.status === "folded";
+  // Only finished hands count, so the total does not move with every bet or give away a result.
+  const profit = handOver ? game.stackOf(YOU) - game.totalBoughtIn(YOU) : profitBefore;
+
+  const skipToEnd = () => {
+    for (let bot = botToAct(); bot; bot = botToAct()) playBot(bot);
+    setShown({ view: game.viewFor(YOU), runout: null });
+  };
+
+  const nextHand = () => {
+    setProfitBefore(profit);
     update(() => {
       if (outOfChips) game.buyIn(YOU);
       game.startHand();
     });
+  };
 
   return (
     <div className="game">
       <header>
         <h1>Poker App</h1>
         <p>
-          Hand {view.handNumber}, {LEVEL_NAMES[level]} bots
+          <strong>
+            Hand {view.handNumber}, {describeProfit(profit)}
+          </strong>
+          {LEVEL_NAMES[level]} bots
         </p>
+        <button
+          type="button"
+          aria-expanded={showRankings}
+          onClick={() => setShowRankings(!showRankings)}
+        >
+          Hand rankings
+        </button>
         <button type="button" aria-pressed={showHands} onClick={() => setShowHands(!showHands)}>
           Show hands: {showHands ? "on" : "off"}
         </button>
@@ -101,13 +134,21 @@ export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenPro
           Leave table
         </button>
       </header>
-      <Table view={shownView} revealed={handOver && showHands ? game.lastResult : null}>
-        {handOver && (
-          <button type="button" className="next-hand" onClick={nextHand}>
-            {outOfChips ? `Buy in for ${money(BUY_IN)}` : "Next hand"}
-          </button>
-        )}
-      </Table>
+      <div className="game-middle">
+        <Table view={shownView} revealed={handOver && showHands ? game.lastResult : null}>
+          {handOver && (
+            <button type="button" className="next-hand" onClick={nextHand}>
+              {outOfChips ? `Buy in for ${money(BUY_IN)}` : "Next hand"}
+            </button>
+          )}
+          {folded && !handOver && (
+            <button type="button" className="skip-hand" onClick={skipToEnd}>
+              Skip to the end
+            </button>
+          )}
+        </Table>
+        {showRankings && <HandRankings onClose={() => setShowRankings(false)} />}
+      </div>
       <ActionBar
         key={`${view.handNumber}-${view.history.length}`}
         view={shownView}

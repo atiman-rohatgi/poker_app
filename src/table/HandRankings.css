@@ -1,0 +1,84 @@
+.rankings {
+  --rankings-width: 340px;
+  flex: none;
+  width: var(--rankings-width);
+  overflow: hidden auto;
+  border-left: 1px solid #2b2f36;
+  background: #1a1d21;
+  animation: rankings-open 200ms ease-out;
+}
+
+@keyframes rankings-open {
+  from {
+    width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankings {
+    animation: none;
+  }
+}
+
+/* Keeps its full width while the panel opens, so the text does not wrap. */
+.rankings-content {
+  box-sizing: border-box;
+  width: var(--rankings-width);
+  padding: 8px 18px;
+}
+
+.rankings .rankings-content header {
+  justify-content: space-between;
+  padding: 0;
+}
+
+.rankings h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.rankings ol {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankings li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.rankings li + li {
+  border-top: 1px solid #2b2f36;
+}
+
+.rankings strong,
+.rankings span:not(.card-rank) {
+  display: block;
+}
+
+.rankings strong {
+  font-size: 14px;
+}
+
+.rankings li > div > span {
+  color: #b9bdc4;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.rankings-cards {
+  --card-width: 25px;
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+
+.rankings p {
+  margin: 4px 0 0;
+  color: #b9bdc4;
+  font-size: 12px;
+}

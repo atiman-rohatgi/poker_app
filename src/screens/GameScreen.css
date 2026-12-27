@@ -34,7 +34,23 @@
   cursor: pointer;
 }
 
-.next-hand {
+.game header strong {
+  margin-right: 14px;
+  color: #f4f1ea;
+}
+
+.game-middle {
+  display: flex;
+  min-height: 0;
+}
+
+.game-middle .stage {
+  flex: 1;
+  min-width: 0;
+}
+
+.next-hand,
+.skip-hand {
   padding: calc(var(--u) * 0.85) calc(var(--u) * 2.4);
   border: 0;
   border-radius: calc(var(--u) * 0.8);
@@ -45,6 +61,16 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* Quieter than "Next hand", because watching is just as good a choice. */
+.skip-hand {
+  background: #16241d;
+  color: #f4f1ea;
+}
+
+.skip-hand:hover {
+  filter: brightness(1.3);
 }
 
 .next-hand:hover {
