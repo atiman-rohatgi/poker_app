@@ -1,6 +1,6 @@
 # Build plan for version 1.0
 
-Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is on hold until the questions in [PRD.md](PRD.md#open-questions) are answered.
+Last updated: 2026-12-26. Step 1 is done. Step 2 is done. Step 3 is done. Step 4 is next.
 
 ## How we work
 

@@ -1,0 +1,195 @@
+/* Everything on the table is sized in --u, so it scales with the window. The table is
+   100 units wide and 56 high. */
+.stage {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.table {
+  --u: min(1cqw, 1.785cqh);
+  position: relative;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 56);
+  font-size: calc(var(--u) * 1.35);
+}
+
+.at {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  transform: translate(-50%, -50%);
+}
+
+.table-rail {
+  position: absolute;
+  inset: calc(var(--u) * 5) calc(var(--u) * 8) calc(var(--u) * 6.5);
+  padding: calc(var(--u) * 2.3);
+  border-radius: calc(var(--u) * 24);
+  background: linear-gradient(#7d4c2b, #55301a);
+  box-shadow:
+    inset 0 calc(var(--u) * 0.18) 0 #a46c42,
+    inset 0 calc(var(--u) * -0.25) 0 #371d0f,
+    0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgb(0 0 0 / 0.55);
+}
+
+.table-felt {
+  height: 100%;
+  border-radius: calc(var(--u) * 22);
+  background: radial-gradient(ellipse at 50% 42%, #23805a, #125039 88%);
+  box-shadow: inset 0 calc(var(--u) * 0.4) calc(var(--u) * 1.6) rgb(0 0 0 / 0.5);
+}
+
+.pot,
+.bet {
+  --chip-size: calc(var(--u) * 2.7);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.7);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pot {
+  font-size: calc(var(--u) * 1.75);
+}
+
+.pot:has(.winner-text) {
+  flex-direction: column;
+  gap: 0;
+}
+
+.winner-text {
+  color: #ffdf8e;
+  font-size: calc(var(--u) * 1.95);
+}
+
+.board {
+  --card-width: calc(var(--u) * 6);
+  display: flex;
+  gap: calc(var(--u) * 0.8);
+}
+
+.card-slot {
+  width: var(--card-width);
+  height: calc(var(--card-width) * 1.4);
+  border-radius: calc(var(--card-width) * 0.09);
+  outline: calc(var(--u) * 0.14) solid rgb(255 255 255 / 0.28);
+  outline-offset: calc(var(--u) * -0.14);
+}
+
+.deck {
+  --card-width: calc(var(--u) * 4.2);
+  display: grid;
+}
+
+.deck .card {
+  grid-area: 1 / 1;
+}
+
+.deck .card:nth-child(2) {
+  translate: calc(var(--u) * -0.22) calc(var(--u) * -0.22);
+}
+
+.deck .card:nth-child(3) {
+  translate: calc(var(--u) * -0.44) calc(var(--u) * -0.44);
+}
+
+.hole-cards {
+  --card-width: calc(var(--u) * 4.4);
+  display: flex;
+  gap: calc(var(--u) * 0.4);
+}
+
+.my-cards {
+  --card-width: calc(var(--u) * 7);
+  gap: calc(var(--u) * 0.6);
+}
+
+.dealer-button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 2.5);
+  height: calc(var(--u) * 2.5);
+  border-radius: 50%;
+  background: #fbf6ea;
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.18) #b9a988,
+    0 calc(var(--u) * 0.12) calc(var(--u) * 0.3) rgb(0 0 0 / 0.5);
+  color: #1c1d21;
+  font-weight: 800;
+}
+
+.seat {
+  display: grid;
+  justify-items: center;
+}
+
+.avatar {
+  width: calc(var(--u) * 6.4);
+  height: calc(var(--u) * 6.4);
+  border-radius: 50%;
+  box-shadow: 0 0 0 calc(var(--u) * 0.25) #16181c;
+}
+
+.seat-plate {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  min-width: calc(var(--u) * 9.5);
+  margin-top: calc(var(--u) * -0.9);
+  padding: calc(var(--u) * 0.35) calc(var(--u) * 0.9);
+  border-radius: calc(var(--u) * 0.8);
+  background: #16181c;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.seat-plate span {
+  color: #f1d79a;
+}
+
+.seat-note {
+  height: calc(var(--u) * 1.9);
+  margin-top: calc(var(--u) * 0.25);
+  color: #d6d3ca;
+  font-size: calc(var(--u) * 1.2);
+  white-space: nowrap;
+}
+
+/* Your own seat is laid out sideways, so it fits below your cards. */
+.seat-mine {
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+
+.seat-mine .avatar {
+  grid-row: 1 / 3;
+  z-index: 2;
+}
+
+.seat-mine .seat-plate {
+  margin: 0 0 0 calc(var(--u) * -0.9);
+}
+
+.seat-mine .seat-note {
+  margin-top: 0;
+}
+
+.seat-turn .avatar,
+.seat-won .avatar {
+  box-shadow: 0 0 0 calc(var(--u) * 0.4) #ffd166;
+}
+
+.seat-turn .seat-note,
+.seat-won .seat-note {
+  color: #ffd166;
+  font-weight: 600;
+}
+
+.seat-folded .avatar,
+.seat-folded .seat-plate {
+  filter: grayscale(0.6) brightness(0.45);
+}

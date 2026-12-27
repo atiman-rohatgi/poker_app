@@ -1,0 +1,26 @@
+.chip {
+  display: block;
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+}
+
+.chip-piles {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--chip-size) * 0.1);
+}
+
+.chip-pile .chip {
+  box-shadow: 0 calc(var(--chip-size) * 0.05) calc(var(--chip-size) * 0.08) rgb(0 0 0 / 0.35);
+}
+
+/* Each chip sits slightly above the one before it. */
+.chip-pile .chip + .chip {
+  margin-top: calc(var(--chip-size) * -0.8);
+}
+
+.chip-pile {
+  display: flex;
+  flex-direction: column;
+}

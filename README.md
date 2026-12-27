@@ -2,7 +2,7 @@
 
 A website for practising Texas Hold'em against bots, with an optional learning mode that helps you read your hand as you play.
 
-**Status:** building version 1.0. Steps 1 (setup) and 2 (rules) are done.
+**Status:** building version 1.0. Steps 1 (setup), 2 (rules) and 3 (table) are done.
 
 ## The idea
 

@@ -1,0 +1,147 @@
+.action-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 14px 24px;
+  background: #1d2025;
+  border-top: 1px solid #30343b;
+}
+
+.bet-builder,
+.chip-tray,
+.bet-amount,
+.moves {
+  display: flex;
+  align-items: center;
+}
+
+.bet-builder {
+  gap: 20px;
+}
+
+.chip-tray {
+  --chip-size: 46px;
+  gap: 6px;
+}
+
+.action-bar button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.action-bar button:disabled {
+  cursor: not-allowed;
+}
+
+.action-bar button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+.action-bar .chip-button {
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.chip-button:hover:not(:disabled) {
+  translate: 0 -3px;
+}
+
+.chip-button:disabled {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.bet-amount {
+  gap: 8px;
+}
+
+.bet-amount button,
+.bet-shortcuts button,
+.moves button {
+  border-radius: 8px;
+  background: #383d46;
+}
+
+.bet-amount button {
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bet-amount output {
+  display: grid;
+  width: 104px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bet-amount strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.bet-amount small {
+  color: #a9adb5;
+  font-size: 13px;
+}
+
+.bet-shortcuts {
+  display: grid;
+  gap: 5px;
+}
+
+.bet-shortcuts button {
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.moves {
+  gap: 10px;
+}
+
+.moves button {
+  min-width: 92px;
+  height: 52px;
+  padding: 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.moves .move-raise {
+  min-width: 148px;
+  background: #ffd166;
+  color: #2b1d00;
+}
+
+.action-bar button:not(.chip-button, :disabled):hover {
+  filter: brightness(1.15);
+}
+
+.action-bar button:not(.chip-button):disabled {
+  background: #262a30;
+  color: #6d727b;
+}
+
+/* Narrow windows: tighten the bar, then put the moves on their own row. */
+@media (max-width: 1200px) {
+  .action-bar {
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 10px 16px;
+  }
+
+  .chip-tray {
+    --chip-size: 40px;
+  }
+
+  .moves button {
+    height: 44px;
+  }
+}

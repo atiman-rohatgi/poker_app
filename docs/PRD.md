@@ -17,7 +17,8 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 ### Game
 
 - No-Limit Texas Hold'em cash game with fixed blinds; you can bet all your chips at any time
-- One human player against bots; the player chooses 3 or 4
+- One human player against bots; the player chooses 3 or 4 on a start screen
+- The next hand starts only when the player presses "Next hand", so there is time to look at everyone's cards
 - Works offline, with no other human players
 - The deck is shuffled randomly for every hand
 - The buy-in is always $1,000 in play money
@@ -50,18 +51,19 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 
 ### Table
 
-- Green table with a brown border, like a standard poker table
+- Green table with a brown border, like a standard poker table, on a dark, plain background
+- You sit at the bottom centre. The bots are Maya, Leo, Rosa and Sam, around the top and sides
 - Marked slots for the shared cards
 - A deck and dealer button in version 1.0; a drawn dealer comes later
 - Players seated around the table, shown as simple avatars with names and chip counts
 - You see only your own cards while a hand is being played
 - Check, call, raise and fold buttons are always visible; any that are not allowed are greyed out and cannot be pressed
-- A standard 52-card deck, drawn in code
+- A standard 52-card deck, drawn in code, with large, simple numbers and suits in traditional red and black
 - Card backs based on the owner's picture: deep red with a cream, repeating floral lattice
 
   ![Card back reference](images/card-back-reference.png)
-- Chips in a different colour for each value
-- Click chips to build a bet, with plus and minus to adjust it
+- Chip colours: $5 red, $10 blue, $20 yellow, $50 orange, $100 black, $500 purple
+- Click chips to build a bet, with plus and minus to adjust it, and quick buttons for half the pot, the whole pot and all-in
 
 ### Platform
 
@@ -89,13 +91,8 @@ The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Open questions
 
-These need answers before step 3, the table.
+New ones are asked at the end of each build step.
 
 | # | Question | Suggested default | Decision |
 | --- | --- | --- | --- |
-| 1 | Where do you sit? | Bottom centre, with the bots around the top and sides | |
-| 2 | What are the bots called? | Maya, Leo, Rosa and Sam | |
-| 3 | What colours are the chips? | $5 red, $10 blue, $20 yellow, $50 orange, $100 black, $500 purple | |
-| 4 | How should the cards look? | Large, simple numbers and suits, with the red and cream pattern on the back | |
-| 5 | Two suit colours or four? | Traditional red and black; four colours could be an option later | |
-| 6 | What goes behind the table? | A dark, plain background | |
+| 1 | When everyone is all-in, do the shared cards still to come appear one at a time? | Yes, with a short pause between them | |

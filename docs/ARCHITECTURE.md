@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine part is built; the rest is not.
+The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine and the look of the table are built. They are not connected yet.
 
 ## Poker words used here
 
@@ -62,6 +62,8 @@ Three rules follow from this:
 | --- | --- |
 | `src/game/pokerGame.ts` | The game engine: our rules on top of the poker library |
 | `src/game/types.ts` | What a move, a player's view and a finished hand look like |
+| `src/table/` | The table, cards, chips, avatars and buttons |
+| `src/preview/` | Made-up hands for judging the look; step 4 removes it |
 | `testing/` | The referee, rigged decks, test players and hand simulator |
 | `scripts/simulate.ts` | The command that plays thousands of hands |
 

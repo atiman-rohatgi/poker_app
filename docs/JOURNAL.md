@@ -2,6 +2,35 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 3, the table
+
+**Done**
+
+- Drew the table, seats, cards, chips, avatars and buttons in code. No pictures or new packages were needed.
+- The card backs follow the owner's red and cream pattern.
+- Added five made-up situations to look at. They run on the real game engine, so the numbers add up.
+
+**Decided**
+
+- All six suggested answers about the look were accepted. They are in [PRD.md](PRD.md).
+- Red and black suits for now; four suit colours could be an option later.
+
+**Discussed**
+
+- Bots can bluff, because bluffing is about price and being unpredictable. What they cannot do is show physical tells or rattle a player.
+- An idea for much later: learning mode could point out bluffs and traps after a hand, and the clue that gave them away.
+
+**Next**
+
+- Step 4: playing full hands.
+
+**Agreed for step 4**
+
+- The look of the table is approved as a starting point.
+- A "Next hand" button starts each new hand.
+- A start screen is where you choose 3 or 4 bots.
+- Quick buttons for half the pot and the whole pot sit next to All-in.
+
 ## 2026-12-26: Step 2, the rules
 
 **Done**
@@ -22,7 +51,7 @@ A record of what we discussed and decided, newest entry first.
 
 **Next**
 
-- Answer the six questions about the table in [PRD.md](PRD.md#open-questions), then start step 3.
+- Answer the six questions about the table (done, see the entry above).
 
 ## 2026-12-26: Step 1, setup
 

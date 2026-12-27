@@ -1,13 +1,54 @@
-body {
-  margin: 0;
-  background: #1f5c3d;
-  color: #f7f1e1;
-  font-family: system-ui, sans-serif;
+:root {
+  color-scheme: dark;
 }
 
-main {
-  min-height: 100vh;
+body {
+  margin: 0;
+  background: #121417;
+  color: #f4f1ea;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+.app {
   display: grid;
-  place-content: center;
-  text-align: center;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  min-width: 720px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+header label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a9adb5;
+}
+
+header p {
+  flex: 1;
+  margin: 0;
+  color: #a9adb5;
+}
+
+header select,
+header button {
+  padding: 6px 12px;
+  border: 1px solid #3a3f47;
+  border-radius: 8px;
+  background: #1d2025;
+  color: #f4f1ea;
+  font: inherit;
+  cursor: pointer;
 }
