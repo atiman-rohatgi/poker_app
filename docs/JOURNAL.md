@@ -2,6 +2,30 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Step 5, the bots
+
+**Done**
+
+- Wrote the Beginner and Regular levels and the four styles.
+- The start screen now asks for the level.
+- Added `npm run compare`, which replays the same cards from every seat with fresh $1,000 stacks.
+- Regular beats Beginner in every style. The gap is smallest when everyone is cautious.
+
+**Changed from the plan**
+
+- The bots do not run in a background thread yet. They decide in about a thousandth of a second, so it would add work for no benefit. Strong and Expert may need it.
+
+**Next**
+
+- Step 6, the last one in version 1.0.
+
+**Agreed for step 6**
+
+- The list of hands is a panel at the side, with small card pictures, that can stay open during play.
+- After folding, a "Skip to the end" button jumps to the result.
+- The top bar shows hands played and money won or lost, such as "Hand 12, up $340". A stored history comes in a later version.
+- No faster bot setting. The pause is there on purpose, so it feels like playing real people.
+
 ## 2026-12-26: Step 4, playing
 
 **Done**

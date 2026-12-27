@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { chooseStandInMove } from "../bots/standIn.ts";
+import { chooseMove } from "../bots/chooseMove.ts";
+import { type Character, type Level, LEVEL_NAMES } from "../bots/profiles.ts";
 import { BUY_IN, PokerGame } from "../game/pokerGame.ts";
 import { beforeRunoutEnds, nextCardCount } from "../game/runout.ts";
 import type { PlayerView } from "../game/types.ts";
@@ -17,18 +18,30 @@ interface Shown {
   runout: number | null;
 }
 
-function newGame(bots: string[]): PokerGame {
+const idOf = ({ name }: Character) => name.toLowerCase();
+
+function newGame(bots: Character[]): PokerGame {
   const game = new PokerGame({
     players: [
       { id: YOU, name: "You", isHuman: true },
-      ...bots.map((name) => ({ id: name.toLowerCase(), name, isHuman: false })),
+      ...bots.map((bot) => ({ id: idOf(bot), name: bot.name, isHuman: false })),
     ],
   });
   game.startHand();
   return game;
 }
 
-export function GameScreen({ bots, onLeave }: { bots: string[]; onLeave: () => void }) {
+export interface GameSettings {
+  bots: Character[];
+  level: Level;
+}
+
+interface GameScreenProps {
+  settings: GameSettings;
+  onLeave: () => void;
+}
+
+export function GameScreen({ settings: { bots, level }, onLeave }: GameScreenProps) {
   const [game] = useState(() => newGame(bots));
   const [{ view, runout }, setShown] = useState<Shown>(() => ({
     view: game.viewFor(YOU),
@@ -46,10 +59,11 @@ export function GameScreen({ bots, onLeave }: { bots: string[]; onLeave: () => v
   };
 
   useEffect(() => {
-    const bot = view.turn;
-    if (bot === null || bot === YOU) return;
+    const bot = bots.find((character) => idOf(character) === view.turn);
+    if (!bot) return;
     const timer = setTimeout(() => {
-      update(() => game.act(bot, chooseStandInMove(game.viewFor(bot))));
+      const move = chooseMove(game.viewFor(idOf(bot)), { level, style: bot.style });
+      update(() => game.act(idOf(bot), move));
     }, botPause());
     return () => clearTimeout(timer);
   }, [view]);
@@ -77,7 +91,9 @@ export function GameScreen({ bots, onLeave }: { bots: string[]; onLeave: () => v
     <div className="game">
       <header>
         <h1>Poker App</h1>
-        <p>Hand {view.handNumber}. These bots only check or call for now.</p>
+        <p>
+          Hand {view.handNumber}, {LEVEL_NAMES[level]} bots
+        </p>
         <button type="button" aria-pressed={showHands} onClick={() => setShowHands(!showHands)}>
           Show hands: {showHands ? "on" : "off"}
         </button>

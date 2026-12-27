@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine and the table are built and connected. The bots are stand-ins until step 5.
+The bot levels, the parts below and trying @pokertools/engine are agreed. The game engine, the table, and the Beginner and Regular bots are built. Strong and Expert come in version 3.0.
 
 ## Poker words used here
 
@@ -54,7 +54,7 @@ Three rules follow from this:
 
 1. **Bots cannot cheat.** The engine gives each bot only its own cards, the shared cards and the betting.
 2. **The game can run without a screen.** That lets us play thousands of bot hands quickly to test the rules and the bots.
-3. **Bots think in the background**, so the screen does not freeze.
+3. **Bots must never freeze the screen.** Beginner and Regular decide in about a thousandth of a second. Slower levels will think in the background.
 
 ## Where the code is
 
@@ -64,9 +64,10 @@ Three rules follow from this:
 | `src/game/types.ts` | What a move, a player's view and a finished hand look like |
 | `src/table/` | The table, cards, chips, avatars and buttons |
 | `src/screens/` | The start screen, and the game screen that runs each hand |
-| `src/bots/` | The bots; only a stand-in for now |
+| `src/bots/` | The bots: `beginner.ts` and `regular.ts` are the levels, `profiles.ts` holds the styles and characters |
 | `testing/` | The referee, rigged decks, test players and hand simulator |
-| `scripts/simulate.ts` | The command that plays thousands of hands |
+| `scripts/simulate.ts` | The command that plays thousands of hands and checks the rules |
+| `scripts/compare.ts` | The command that plays bots against each other to see which wins |
 
 - **$5 chips:** the library counts in $5 chips, not dollars. This keeps every bet a multiple of $5 and makes the odd chip in a split pot worth $5.
 - **What bots see:** a bot is given a `PlayerView` and nothing else. It is built field by field, so new hidden information cannot slip in.
@@ -81,17 +82,17 @@ Three rules follow from this:
 A bot is a function, which is a piece of code that takes information in and gives an answer back, plus a few settings for its style. It is not an AI agent, and it does nothing between turns.
 
 1. The game engine says it is Bot 2's turn.
-2. The game sends Bot 2's view of the table to a web worker, a background thread built into the browser.
-3. The bot function works out a move, such as "raise to $60".
-4. The game checks the move is legal, waits 1 to 2 seconds so it feels natural, and plays it.
+2. The game waits 1 to 2 seconds, so it feels natural.
+3. The bot function gets Bot 2's view of the table and works out a move, such as "raise to $60".
+4. The game checks the move is legal and plays it.
 
-All the bots share one worker, because only one acts at a time. The probabilities are worked out fresh each turn and then thrown away. Expert bots also keep simple counts of your habits.
+The first plan was to run the bots in a web worker, a background thread built into the browser. Beginner and Regular turned out to be fast enough without one, so it waits until the Strong and Expert bots need it. The probabilities are worked out fresh each turn and then thrown away. Expert bots also keep simple counts of your habits.
 
 ### One decision
 
 1. **Before the flop:** look up the two cards in a starting-hand chart. Good players open more hands when they act later. CardPlayer's six-player chart suggests about 17% of hands from the earliest seat and 48% from the dealer button.
-2. **After the flop:** estimate the chance of winning by dealing out the unknown cards a few thousand times.
-3. **Read the opponents:** weight those deals towards hands the opponents would plausibly play this way. Someone who has raised twice rarely holds random cards. This step matters most for making a bot look smart.
+2. **After the flop:** estimate the chance of winning by dealing out the unknown cards hundreds of times.
+3. **Read the opponents (Strong and Expert only):** weight those deals towards hands the opponents would plausibly play this way. Someone who has raised twice rarely holds random cards. This step matters most for making a bot look smart.
 4. **Compare with the price:** weigh the chance of winning against the cost of calling and the size of the pot.
 5. **Choose a move:** apply the bot's style, and mix in some bluffs and randomness so it is not predictable.
 
@@ -128,6 +129,17 @@ The level decides how well a bot thinks. The style decides what it prefers when 
 - Bots play each other for many thousands of hands without a screen.
 - The same cards are replayed with the seats swapped, to reduce the effect of luck.
 - A new level is accepted only if it clearly beats the level below it.
+
+`npm run compare` does this. One Regular against three Beginners of the same style, on 2026-12-26:
+
+| Style | Regular won, per 100 hands | Could be off by |
+| --- | --- | --- |
+| Cautious (56,000 hands) | $253 | $91 |
+| Solid (8,000 hands) | $770 | $400 |
+| Loose (8,000 hands) | $998 | $376 |
+| Aggressive (8,000 hands) | $2,110 | $592 |
+
+Both levels also beat players who only call, and a player who bets the pot every time.
 
 ### What to expect
 

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { GameScreen } from "./screens/GameScreen.tsx";
+import { GameScreen, type GameSettings } from "./screens/GameScreen.tsx";
 import { StartScreen } from "./screens/StartScreen.tsx";
 
 export function App() {
-  const [bots, setBots] = useState<string[] | null>(null);
-  return bots ? (
-    <GameScreen bots={bots} onLeave={() => setBots(null)} />
+  const [settings, setSettings] = useState<GameSettings | null>(null);
+  return settings ? (
+    <GameScreen settings={settings} onLeave={() => setSettings(null)} />
   ) : (
-    <StartScreen onStart={setBots} />
+    <StartScreen onStart={setSettings} />
   );
 }

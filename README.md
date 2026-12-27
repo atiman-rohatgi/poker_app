@@ -2,7 +2,7 @@
 
 A website for practising Texas Hold'em against bots, with an optional learning mode that helps you read your hand as you play.
 
-**Status:** building version 1.0. Steps 1 (setup), 2 (rules), 3 (table) and 4 (playing) are done. You can play full hands against stand-in bots that only check or call.
+**Status:** building version 1.0. Steps 1 (setup), 2 (rules), 3 (table), 4 (playing) and 5 (bots) are done. You can play full hands against Beginner and Regular bots.
 
 ## The idea
 
@@ -59,5 +59,11 @@ fnm exec --using=24 npm run simulate
 ```
 
 Add `-- --show 3` to print the first three hands in plain English, or `-- --seed 42` to replay the same hands. The other options are at the top of [scripts/simulate.ts](scripts/simulate.ts).
+
+Play the bots against each other to see which win:
+
+```bash
+fnm exec --using=24 npm run compare
+```
 
 `npm install` warns that the poker library wants npm 12.2 or newer. The warning can be ignored; the library is tested here with npm 11.

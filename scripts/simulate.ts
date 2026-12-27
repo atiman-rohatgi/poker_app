@@ -3,12 +3,13 @@
  *
  *   npm run simulate
  *   npm run simulate -- --hands 50000 --players random,caller,wild,nibbler --show 3
+ *   npm run simulate -- --players beginner-cautious,regular-aggressive,regular-solid,beginner-loose
  *   npm run simulate -- --seed 42        (replays the same hands)
  */
 import { parseArgs } from "node:util";
 import { describeHand } from "../testing/describeHand.ts";
 import { dealingUnevenness, MAX_UNEVENNESS, simulate } from "../testing/simulation.ts";
-import { TEST_PLAYERS, type TestPlayerName } from "../testing/testPlayers.ts";
+import { ALL_PLAYERS } from "../testing/testPlayers.ts";
 
 const { values } = parseArgs({
   options: {
@@ -20,10 +21,10 @@ const { values } = parseArgs({
 });
 
 const names = values.players.split(",");
-const unknown = names.filter((name) => !(name in TEST_PLAYERS));
+const unknown = names.filter((name) => !(name in ALL_PLAYERS));
 const [hands, seed, show] = [values.hands, values.seed, values.show].map(Number) as [number, number, number];
 if (unknown.length > 0 || names.length < 4 || names.length > 5) {
-  fail(`Give 4 or 5 players from: ${Object.keys(TEST_PLAYERS).join(", ")}.`);
+  fail(`Give 4 or 5 players from: ${Object.keys(ALL_PLAYERS).join(", ")}.`);
 }
 if (![hands, seed, show].every((n) => Number.isInteger(n) && n >= 0) || hands === 0) {
   fail("--hands, --seed and --show must be whole numbers, and --hands at least 1.");
@@ -31,7 +32,7 @@ if (![hands, seed, show].every((n) => Number.isInteger(n) && n >= 0) || hands ==
 
 const players = names.map((name, i) => ({
   name: `${name} ${i + 1}`,
-  choose: TEST_PLAYERS[name as TestPlayerName],
+  choose: ALL_PLAYERS[name]!,
 }));
 
 let shown = 0;
