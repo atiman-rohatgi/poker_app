@@ -1,6 +1,6 @@
 # Build plan
 
-Last updated: 2026-12-26. Version 1.0 is finished. Version 2.0, steps 1 and 2 are done. Step 3 is next.
+Last updated: 2026-12-26. Versions 1.0 and 2.0 are finished. Version 3.0 has not been planned yet.
 
 ## How we work
 
@@ -18,7 +18,9 @@ What it includes is in [PRD.md](PRD.md#learning-mode-version-20). Nothing new is
 | 1. The maths | The chance of each hand, the chance of winning, and whether a call is worth it | Try hands with `npm run odds`, and read the test results |
 | 2. My hands | The panel with three tabs, with "My hands" working | Play a few hands with it open |
 | 3. Learning mode | Chance of winning, and whether a call is worth it | Play and see if the numbers make sense |
-| 4. Let me guess | The guessing switch, and final fixes | Play a proper session |
+| 4. Finish | The maths written down in [MATH.md](MATH.md), and every document brought up to date | Read the maths document |
+
+Step 4 was going to add "Let me guess". It moved to version 3.0 or later.
 
 ## Version 1.0: the playable game
 

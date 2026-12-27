@@ -36,8 +36,8 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 
 - Different bots have different playing styles
 - They should not seem dumb
-- Four difficulty levels: Beginner, Regular, Strong, Expert
-- One difficulty setting for the whole table; the player changes it, and the app suggests when
+- Four difficulty levels: Beginner, Regular, Strong, Expert. Strong and Expert come in version 3.0
+- One difficulty setting for the whole table; the player changes it. The app suggesting when to move up is not built yet
 - Maya is cautious, Leo aggressive, Rosa solid and Sam loose. The game does not show the styles
 - The level is chosen on the start screen, starting on Beginner
 - They take 1 to 2 seconds to act, on purpose, so it feels like playing real people. There is no faster setting
@@ -46,7 +46,7 @@ Someone who has played before and half remembers the rules, but has forgotten wh
 
 ### List of hands (version 1.0)
 
-- A button opens a plain list of the poker hands, from best to worst, with an example of each
+- A plain list of the poker hands, from best to worst, with an example of each. Since version 2.0 it is the first tab of the hand guide
 - It is the same for everyone and does not look at the player's own cards; that part is learning mode
 
 ### Learning mode (version 2.0)
@@ -57,8 +57,9 @@ One side panel with three tabs, opened by the "Hand guide" button. It can be ope
 - **My hands:** the same list in the same order, with the chance of finishing with each hand. Hands that are no longer possible are greyed out. Before the flop it shows a starting-hand rating instead, such as "Top 6% of starting hands"
 - **Learning mode:** the chance of winning now and, when someone has bet, the chance needed and whether a call is "Worth it", "Close" (within 5 points of break-even) or "Not worth it"
 - The chance of winning assumes opponents could hold any cards, the same as the bots do, and says so
-- **Let me guess:** a switch. After the flop and again after the turn, the player picks the hand they are most likely to finish with before seeing the percentages, with a running score
+- All the numbers are shown straight away, so the player can use them to decide
 - Not included: cards that would help, and the bots' styles
+- Moved to version 3.0 or later: guessing your most likely hand before seeing the percentages
 
 ### Table
 
@@ -98,8 +99,8 @@ One side panel with three tabs, opened by the "Hand guide" button. It can be ope
 
 The version table is in the [README](../README.md#versions), so there is one copy to keep up to date.
 
-The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md). The steps for version 1.0 are in [BUILD_PLAN.md](BUILD_PLAN.md).
+The design, bot levels and technology are in [ARCHITECTURE.md](ARCHITECTURE.md), the formulas in [MATH.md](MATH.md), and the steps for each version in [BUILD_PLAN.md](BUILD_PLAN.md).
 
 ## Open questions
 
-None are blocking version 1.0. New ones are asked at the end of each build step.
+None for version 2.0. Version 3.0 needs its own round of questions before it starts.

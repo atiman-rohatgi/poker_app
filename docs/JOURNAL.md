@@ -2,6 +2,33 @@
 
 A record of what we discussed and decided, newest entry first.
 
+## 2026-12-26: Version 2.0 finished
+
+**Decided**
+
+- "Let me guess" moves to version 3.0 or later. Anyone who opens learning mode sees all the numbers straight away and decides from there.
+
+**Done**
+
+- Wrote [MATH.md](MATH.md): every formula the bots and learning mode use, with one hand worked all the way through.
+- Brought the other documents up to date, and explained the site's address in the README.
+
+**Next**
+
+- Plan version 3.0.
+
+## 2026-12-26: Version 2.0, step 3: Learning mode
+
+**Done**
+
+- The Learning mode tab shows your chance of winning and, on your turn when someone has bet, the chance you need and whether a call is worth it.
+- The chance uses the bots' method with 20,000 deals instead of 600, so it is within about a point. It stays the same until a card appears or someone folds.
+- When you are short of chips, it explains why you cannot win the whole pot.
+
+**Next**
+
+- Step 4: final fixes.
+
 ## 2026-12-26: Version 2.0, step 2: My hands
 
 **Done**
