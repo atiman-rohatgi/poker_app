@@ -1,6 +1,6 @@
 # Build plan
 
-Last updated: 2026-12-26. Versions 1.0 and 2.0 are finished. Version 3.0 has not been planned yet.
+Last updated: 2026-12-27. Versions 1.0 and 2.0 are finished. Version 3.0 has not been planned yet.
 
 ## How we work
 
@@ -36,6 +36,13 @@ Step 4 was going to add "Let me guess". It moved to version 3.0 or later.
 ## Notes for later steps
 
 - When comparing bots, use `npm run compare`. It resets everyone to $1,000 each hand, because uneven stacks make the results mostly luck.
+
+Ideas for improving the bots, not agreed or planned yet:
+
+- **Pot odds before the flop:** Regular bots do not use pot odds before the flop, only after it. Before the flop they compare the starting-hand rating with a limit that gets tighter as the call costs more, but they ignore how much is already in the pot. The code is `beforeFlop` in [regular.ts](../src/bots/regular.ts). If this is added, remember that the chance of winning assumes opponents hold random cards, which is too hopeful against a raise, so it needs a safety margin or likely hands. Beginner bots skip pot odds on purpose, so leave those alone.
+- **Game theory (GTO):** bots bluff when a random number is below a set rate, whatever the bet size, and never check whether they are folding too often. Two formulas could replace that. The share of bets that should be bluffs is bet ÷ (pot + 2 × bet), so 25% for half the pot and 33% for the full pot. The share of hands to keep playing against a bet is pot ÷ (pot + bet), so 67% against half the pot. In both, the pot is the amount before the bet. The bluff share is exact only on the river, and both are for one opponent. They need the bot to think about every hand it could hold, not only the one it has. The code is `afterFlop` in [regular.ts](../src/bots/regular.ts).
+- **Stack-to-pot ratio (SPR) for all-ins:** bots do not plan all-ins. A bet of more than 70% of the most they can bet becomes all-in, in `raiseTo` in [moves.ts](../src/bots/moves.ts). SPR is the smaller of the two stacks ÷ the pot. With a low SPR, about 3 or less, a strong pair is often enough to go all-in. With a high one, about 10 or more, it takes a much stronger hand. These cut-offs are rough guides to test with `npm run compare`.
+- **Equity realization:** the bots' chance of winning assumes they always see every shared card. On the flop they may have to pay again on the turn, or fold before the river, so weak hands and draws can look better than they are. The usual fix is chance of winning × a realization factor, compared with the chance needed. The factor is an estimate: lower when acting first, higher when acting last, and exactly 1 when all-in. The safety margin in `afterFlop` in [regular.ts](../src/bots/regular.ts) already makes calls stricter for a different reason, so check the two together do not make bots fold too much.
 
 ## What was installed
 
